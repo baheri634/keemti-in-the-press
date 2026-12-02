@@ -126,7 +126,7 @@ web = []
 for c, l, note in CITIES:
     links = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener"><span>{e(n)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>' for n, u in online[c])
     web.append(f'''<details class="kp-web__city" data-city="{c}"{' open' if c in ('nashik',) else ''}>
-  <summary><span class="kp-web__name">{e(l)}</span><span class="kp-web__note">{e(note)}</span><span class="kp-web__count">{len(online[c])} {'story' if len(online[c]) == 1 else 'stories'} · {len(cov['borivali']['atts']) + 1 if c == 'mumbai' else len(cov[c]['atts'])} in print</span></summary>
+  <summary><span class="kp-web__name">{e(l)}</span><span class="kp-web__count">{len(online[c])} {'story' if len(online[c]) == 1 else 'stories'} · {len(cov['borivali']['atts']) + 1 if c == 'mumbai' else len(cov[c]['atts'])} in print</span></summary>
   <ul>{links}</ul>
 </details>''')
 
@@ -137,24 +137,12 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp{{--kp-green:#22381f;--kp-green-2:#2f4a2a;--kp-gold:#b39a6b;--kp-taupe:#8a8170;--kp-line:#e7e2d8;--kp-cream:#fcf8f5;--kp-ink:#2b2b2b;color:var(--kp-ink);background:#fff}}
 #kp *{{box-sizing:border-box}}
 #kp .kp-wrap{{max-width:1200px;margin:0 auto;padding:0 20px}}
-#kp .kp-eyebrow{{font-family:var(--sweet-gothic-font);font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--kp-taupe);text-align:center;margin:0 0 12px}}
-#kp .kp-h{{font-family:var(--sweet-gothic-font)!important;font-weight:var(--font-weight-regular);text-transform:uppercase;letter-spacing:2px;color:var(--kp-green);text-align:center;margin:0 0 14px;font-size:26px;line-height:1.25}}
-#kp .kp-h em{{font-family:var(--rl-limo-font);text-transform:lowercase;font-style:normal;letter-spacing:0;font-size:1.25em;color:var(--kp-gold)}}
-#kp .kp-lede{{text-align:center;max-width:620px;margin:0 auto;font-size:14px;line-height:1.7;letter-spacing:.5px;color:#6b6b6b}}
-/* hero */
-#kp .kp-hero{{padding:60px 0 40px;background:var(--kp-cream);border-bottom:1px solid var(--kp-line)}}
-#kp .kp-hero .kp-h{{font-size:34px}}
-/* stats */
-#kp .kp-stats{{background:var(--kp-green);color:#f3ecdf}}
-#kp .kp-stats ul{{list-style:none;margin:0 auto;padding:26px 20px;max-width:1200px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}}
-#kp .kp-stats li{{text-align:center;border-left:1px solid rgba(243,236,223,.18)}}
-#kp .kp-stats li:first-child{{border-left:0}}
-#kp .kp-stats b{{display:block;font-family:var(--sweet-gothic-font);font-weight:400;font-size:30px;letter-spacing:1px;color:#fff}}
-#kp .kp-stats span{{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#cfc3a8}}
+#kp .kp-h{{font-family:var(--sweet-gothic-font)!important;font-weight:var(--font-weight-regular);text-transform:uppercase;letter-spacing:2px;color:var(--kp-green);text-align:center;margin:0 0 32px;font-size:26px;line-height:32px}}
+#kp .kp-h em{{font-family:var(--rl-limo-font);font-weight:var(--font-weight-regular);font-style:italic;text-transform:lowercase}}
 /* sections */
 #kp .kp-sec{{padding:64px 0}}
+#kp .kp-sec--first{{padding-top:56px}}
 #kp .kp-sec--alt{{background:var(--kp-cream);border-top:1px solid var(--kp-line);border-bottom:1px solid var(--kp-line)}}
-#kp .kp-sec .kp-lede{{margin-bottom:32px}}
 /* chips */
 #kp .kp-chips{{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 36px}}
 #kp .kp-chip{{font:inherit;font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:10px 16px;border:1px solid var(--kp-line);background:#fff;color:var(--kp-green);cursor:pointer;transition:.2s;border-radius:0}}
@@ -167,7 +155,7 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-clip[hidden]{{display:none}}
 #kp .kp-clip__btn{{all:unset;box-sizing:border-box;cursor:zoom-in;display:flex;flex-direction:column;height:100%;width:100%;background:#fff;border:1px solid var(--kp-line);padding:14px;transition:box-shadow .25s,transform .25s}}
 #kp .kp-clip__btn:hover,#kp .kp-clip__btn:focus-visible{{box-shadow:0 14px 34px -18px rgba(34,56,31,.45);transform:translateY(-3px)}}
-#kp .kp-clip__btn:focus-visible{{outline:2px solid var(--kp-gold);outline-offset:2px}}
+#kp .kp-clip__btn:focus-visible{{outline:2px solid var(--kp-green);outline-offset:2px}}
 #kp .kp-clip__paper{{display:block;aspect-ratio:4/5;overflow:hidden;background:#f6f2ea;position:relative}}
 #kp .kp-clip--wide .kp-clip__paper{{aspect-ratio:16/10}}
 #kp .kp-clip--strip .kp-clip__paper{{display:flex;align-items:center;padding:6%}}
@@ -175,11 +163,10 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-clip__paper img{{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:sepia(.12) contrast(1.02);transition:transform .5s}}
 #kp .kp-clip__btn:hover img{{transform:scale(1.03)}}
 #kp .kp-clip__meta{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}}
-#kp .kp-clip__pub{{font-family:var(--sweet-gothic-font);font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--kp-green)}}
+#kp .kp-clip__pub{{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-green)}}
 #kp .kp-clip__tag{{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);border:1px solid var(--kp-line);padding:3px 7px;white-space:nowrap}}
 #kp .kp-clip__gist{{font-size:13px;line-height:1.5;color:#444;margin-top:8px;flex:1}}
 #kp .kp-clip__date{{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);margin-top:10px}}
-#kp .kp-note{{text-align:center;font-size:12px;color:var(--kp-taupe);margin:28px 0 0;letter-spacing:.5px}}
 /* national */
 #kp .kp-nat{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}}
 #kp .kp-nat__card a{{display:flex;flex-direction:column;height:100%;padding:24px 22px;background:#fff;border:1px solid var(--kp-line);text-decoration:none;color:inherit;transition:border-color .2s}}
@@ -187,7 +174,7 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-nat__logo{{height:28px;margin-bottom:16px;display:flex;align-items:center}}
 #kp .kp-nat__logo img{{height:100%;width:auto;max-width:150px;object-fit:contain}}
 #kp .kp-nat__date{{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);margin-bottom:8px}}
-#kp .kp-nat__title{{font-size:15px;line-height:1.45;color:var(--kp-green);flex:1}}
+#kp .kp-nat__title{{font-size:16px;line-height:1.35;letter-spacing:.5px;color:var(--kp-green);flex:1}}
 #kp .kp-nat__cta{{margin-top:16px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--kp-ink);text-decoration:underline;text-underline-offset:4px}}
 /* online by city */
 #kp .kp-web{{max-width:900px;margin:0 auto}}
@@ -198,21 +185,13 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-web__city summary::-webkit-details-marker{{display:none}}
 #kp .kp-web__city summary::after{{content:"+";font-size:20px;color:var(--kp-green);grid-column:3;grid-row:1/span 2;text-align:center}}
 #kp .kp-web__city[open] summary::after{{content:"–"}}
-#kp .kp-web__name{{font-family:var(--sweet-gothic-font);font-size:17px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-green)}}
+#kp .kp-web__name{{font-family:var(--sweet-gothic-font);font-size:16px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-green)}}
 #kp .kp-web__note{{grid-column:1;font-size:12px;color:var(--kp-taupe);letter-spacing:.5px}}
 #kp .kp-web__count{{grid-column:2;grid-row:1/span 2;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe)}}
 #kp .kp-web__city ul{{list-style:none;margin:0;padding:0 4px 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
 #kp .kp-web__city a{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--kp-line);background:#fff;text-decoration:none;color:var(--kp-ink);font-size:13px;transition:.2s}}
 #kp .kp-web__city a:hover{{border-color:var(--kp-green);color:var(--kp-green)}}
-#kp .kp-web__city svg{{width:12px;height:12px;flex:none;color:var(--kp-gold)}}
-/* cta */
-#kp .kp-cta{{text-align:center;padding:56px 20px;background:var(--kp-green);color:#f3ecdf}}
-#kp .kp-cta .kp-h{{color:#fff}}
-#kp .kp-cta p{{max-width:560px;margin:0 auto 24px;font-size:14px;line-height:1.7;color:#d9cfb9}}
-#kp .kp-btn{{display:inline-block;padding:14px 30px;border:1px solid #f3ecdf;color:#fff;text-decoration:none;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;transition:.2s}}
-#kp .kp-btn:hover{{background:#f3ecdf;color:var(--kp-green)}}
-#kp .kp-btn--solid{{background:#f3ecdf;color:var(--kp-green);margin-right:10px}}
-#kp .kp-btn--solid:hover{{background:transparent;color:#fff}}
+#kp .kp-web__city svg{{width:12px;height:12px;flex:none;color:var(--kp-taupe)}}
 /* lightbox */
 .kp-lb{{position:fixed;inset:0;z-index:2147483000;background:rgba(18,28,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 24px}}
 .kp-lb.is-open{{display:flex}}
@@ -228,9 +207,6 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 /* responsive */
 @media (max-width:1024px){{#kp .kp-wall{{grid-template-columns:repeat(3,1fr)}}#kp .kp-web__city ul{{grid-template-columns:repeat(2,1fr)}}}}
 @media (max-width:749px){{
-#kp .kp-hero{{padding:40px 0 28px}}#kp .kp-hero .kp-h{{font-size:24px}}#kp .kp-h{{font-size:21px}}
-#kp .kp-stats ul{{grid-template-columns:repeat(2,1fr);row-gap:20px;padding:22px 16px}}
-#kp .kp-stats li:nth-child(3){{border-left:0}}#kp .kp-stats b{{font-size:24px}}
 #kp .kp-sec{{padding:44px 0}}
 #kp .kp-chips{{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -20px 24px;padding:0 20px 6px;scrollbar-width:none}}
 #kp .kp-chips::-webkit-scrollbar{{display:none}}#kp .kp-chip{{flex:none}}
@@ -239,51 +215,26 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-web__city ul{{grid-template-columns:1fr}}
 #kp .kp-nat{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}}#kp .kp-nat::-webkit-scrollbar{{display:none}}#kp .kp-nat__card{{flex:0 0 78%;scroll-snap-align:start}}
 #kp .kp-web__city summary{{grid-template-columns:1fr 20px}}#kp .kp-web__count{{grid-column:1;grid-row:auto}}
-#kp .kp-btn{{display:block;margin:0 0 10px!important}}
 .kp-lb{{padding:52px 8px 16px}}.kp-lb__prev,.kp-lb__next{{top:auto!important;bottom:8px;transform:none!important}}
 }}
 </style>
 <div id="kp">
-  <div class="kp-hero"><div class="kp-wrap">
-    <p class="kp-eyebrow">Keemti in the news</p>
-    <h1 class="kp-h">In the <em>spotlight</em></h1>
-    <p class="kp-lede">From our first Mumbai store to new doors in Nashik, Bhavnagar and Jaipur, here is what India's newspapers, trade titles and news sites are saying about Keemti's lab-grown diamond jewellery.</p>
-  </div></div>
-  <div class="kp-stats"><ul>
-    <li><b>{len(CITIES)}</b><span>Store launches covered</span></li>
-    <li><b>{print_total}+</b><span>Newspaper clippings</span></li>
-    <li><b>{online_total}+</b><span>Online stories</span></li>
-    <li><b>4</b><span>Languages</span></li>
-  </ul></div>
-
-  <section class="kp-sec" aria-labelledby="kp-print-h"><div class="kp-wrap">
-    <p class="kp-eyebrow">From the newsstand</p>
-    <h2 class="kp-h" id="kp-print-h">Making <em>headlines</em></h2>
-    <p class="kp-lede">Front-page and city-page coverage of every store opening, in English, Hindi, Marathi and Gujarati. Tap a clipping to read it in full.</p>
+  <section class="kp-sec kp-sec--first" aria-labelledby="kp-print-h"><div class="kp-wrap">
+    <h1 class="kp-h" id="kp-print-h">In the <em>spotlight</em></h1>
     <div class="kp-chips" role="group" aria-label="Filter by city">{''.join(chips)}</div>
     <ul class="kp-wall" role="list">{''.join(cards)}</ul>
-    <p class="kp-note">A selection of {len(CLIPS)} of the {print_total}+ clippings from our launch coverage.</p>
   </div></section>
 
   <section class="kp-sec kp-sec--alt" aria-labelledby="kp-nat-h"><div class="kp-wrap">
-    <p class="kp-eyebrow">National &amp; trade press</p>
     <h2 class="kp-h" id="kp-nat-h">As <em>featured</em> in</h2>
-    <p class="kp-lede">Business, retail and jewellery titles on the Keemti story.</p>
     <ul class="kp-nat" role="list">{''.join(nat)}</ul>
   </div></section>
 
   <section class="kp-sec" aria-labelledby="kp-web-h"><div class="kp-wrap">
-    <p class="kp-eyebrow">Across the web</p>
-    <h2 class="kp-h" id="kp-web-h">Online <em>coverage</em> by city</h2>
-    <p class="kp-lede">Regional news sites and wire stories from each launch.</p>
+    <h2 class="kp-h" id="kp-web-h">Online <em>coverage</em></h2>
     <div class="kp-web">{''.join(web)}</div>
   </div></section>
 
-  <div class="kp-cta">
-    <h2 class="kp-h">Visit a <em>Keemti</em> store</h2>
-    <p>Certified lab-grown diamond jewellery in 14K gold and 925 silver, with lifetime buyback and exchange.</p>
-    <a class="kp-btn kp-btn--solid" href="https://keemtijewels.com/pages/our-stores">Find a store</a><a class="kp-btn" href="https://keemtijewels.com/collections/all">Shop the collection</a>
-  </div>
 </div>
 <div class="kp-lb" role="dialog" aria-modal="true" aria-label="Clipping viewer">
   <button class="kp-lb__x" aria-label="Close">&times;</button>
