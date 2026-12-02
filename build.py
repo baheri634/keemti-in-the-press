@@ -102,6 +102,10 @@ city_label = {c: l for c, l, _ in CITIES}
 chips = ['<button class="kp-chip is-active" data-city="all" aria-pressed="true">All cities</button>'] + [
     f'<button class="kp-chip" data-city="{c}" aria-pressed="false">{e(l.split(" · ")[0])}</button>' for c, l, _ in CITIES]
 
+CLIPS.sort(key=lambda c: c[4] != 'English')
+NOTES = json.loads((ROOT / 'data/clip_notes.json').read_text(encoding='utf-8'))
+missing = [c[0] for c in CLIPS if c[0] not in NOTES]
+assert not missing, f'no description for {missing}'
 from PIL import Image
 cards = []
 for i, (f, pub, city, date, lang, gist, wide) in enumerate(CLIPS):
@@ -158,7 +162,7 @@ CITY_NAME = {'nashik': 'Nashik', 'bhilai': 'Bhilai', 'jabalpur': 'Jabalpur', 'bi
 web = [card(o['url'], o['title'], o['date'], logo=o.get('logo'), alt=o['pub'], pub=o['pub'], also=[tuple(x) for x in o.get('also', [])], city=CITY_NAME[o['city']])
        for o in cur['online']]
 
-clip_data = json.dumps([dict(src=f'clippings/{f}', pub=p, city=city_label[c], date=d, lang=l, gist=g) for f, p, c, d, l, g, _ in CLIPS], ensure_ascii=False)
+clip_data = json.dumps([dict(src=f'clippings/{f}', pub=p, city=city_label[c].split(' · ')[0], date=d, lang=l, gist=g, desc=NOTES[f]['desc'], url=NOTES[f].get('url', '')) for f, p, c, d, l, g, _ in CLIPS], ensure_ascii=False).replace('</', '<\\/')
 
 SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 <style>
@@ -224,18 +228,37 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-web__city a{{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--kp-line);background:#fff;text-decoration:none;color:var(--kp-ink);font-size:13px;transition:.2s}}
 #kp .kp-web__city a:hover{{border-color:var(--kp-green);color:var(--kp-green)}}
 #kp .kp-web__city svg{{width:12px;height:12px;flex:none;color:var(--kp-taupe)}}
-/* lightbox */
-.kp-lb{{position:fixed;inset:0;z-index:2147483000;background:rgba(18,28,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 24px}}
+/* clipping viewer */
+.kp-lb{{position:fixed;inset:0;z-index:2147483000;background:rgba(18,28,16,.94);display:none;align-items:center;justify-content:center;padding:40px}}
 .kp-lb.is-open{{display:flex}}
-.kp-lb__img{{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}}
-.kp-lb__cap{{color:#f3ecdf;text-align:center;margin-top:16px;max-width:760px;font-size:14px;line-height:1.5}}
-.kp-lb__cap b{{font-family:var(--sweet-gothic-font);font-weight:400;letter-spacing:1.5px;text-transform:uppercase;display:block;color:#fff;font-size:16px}}
-.kp-lb__cap small{{display:block;color:#cfc3a8;letter-spacing:1.5px;text-transform:uppercase;font-size:11px;margin-top:6px}}
-.kp-lb button{{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font-size:34px;line-height:1;padding:10px;opacity:.85}}
-.kp-lb button:hover{{opacity:1}}
-.kp-lb__x{{top:10px;right:16px}}
-.kp-lb__prev{{left:10px;top:50%;transform:translateY(-50%)}}
-.kp-lb__next{{right:10px;top:50%;transform:translateY(-50%)}}
+.kp-lb *{{box-sizing:border-box}}
+.kp-lb__x{{position:fixed;top:12px;right:16px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(18,28,16,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer}}
+.kp-lb__box{{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:100%;max-width:1280px;height:100%;max-height:860px;background:#fcf8f5;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+.kp-lb__fig{{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#efe9df;padding:24px;overflow:hidden}}
+.kp-lb__img{{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.18))}}
+.kp-lb__panel{{display:flex;flex-direction:column;padding:44px 36px 28px;overflow-y:auto;color:#2b2b2b;font-family:var(--text-font-family)}}
+.kp-lb__grip{{display:none}}
+.kp-lb__city{{font-family:var(--sweet-gothic-font);font-weight:var(--font-weight-regular);font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#22381f;margin:0 0 8px}}
+.kp-lb__meta{{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a8170;margin:0 0 22px}}
+.kp-lb__title{{font-family:var(--text-font-family);font-size:18px;line-height:1.4;font-weight:400;letter-spacing:.3px;color:#22381f;margin:0 0 14px}}
+.kp-lb__desc{{font-size:14px;line-height:1.75;letter-spacing:.3px;color:#4a4a4a;margin:0 0 22px}}
+.kp-lb__link{{align-self:flex-start;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#22381f;text-decoration:underline;text-underline-offset:4px}}
+.kp-lb__link[hidden]{{display:none}}
+.kp-lb__nav{{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e7e2d8}}
+.kp-lb__nav button{{background:none;border:0;padding:8px 0;font:inherit;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#22381f;cursor:pointer}}
+.kp-lb__count{{font-size:11px;letter-spacing:1.5px;color:#8a8170}}
+@media (max-width:749px){{
+.kp-lb{{padding:0;display:none;align-items:stretch}}
+.kp-lb.is-open{{display:block}}
+.kp-lb__box{{display:block;height:100%;max-height:none;overflow-y:auto;overscroll-behavior:contain;background:transparent;box-shadow:none;-webkit-overflow-scrolling:touch}}
+.kp-lb__fig{{position:sticky;top:0;height:100vh;height:100svh;background:transparent;padding:64px 12px 170px}}
+.kp-lb__panel{{position:relative;margin-top:-150px;min-height:85vh;min-height:85svh;overflow:visible;padding:56px 22px 28px;
+  background:linear-gradient(to bottom,rgba(252,248,245,0) 0,rgba(252,248,245,.94) 40px,#fcf8f5 72px);}}
+.kp-lb__grip{{display:block;position:absolute;top:44px;left:50%;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:#cfc6b6}}
+.kp-lb__city{{font-size:18px;margin-top:8px}}
+.kp-lb__meta{{margin-bottom:16px}}
+.kp-lb__title{{font-size:16px}}
+}}
 /* responsive */
 @media (max-width:1024px){{#kp .kp-wall{{grid-template-columns:repeat(3,1fr)}}#kp .kp-web__city ul{{grid-template-columns:repeat(2,1fr)}}}}
 @media (max-width:749px){{
@@ -247,7 +270,6 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-web__city ul{{grid-template-columns:1fr}}
 #kp .kp-nat{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}}#kp .kp-nat::-webkit-scrollbar{{display:none}}#kp .kp-nat__card{{flex:0 0 78%;scroll-snap-align:start}}
 #kp .kp-web__city summary{{grid-template-columns:1fr 20px}}#kp .kp-web__count{{grid-column:1;grid-row:auto}}
-.kp-lb{{padding:52px 8px 16px}}.kp-lb__prev,.kp-lb__next{{top:auto!important;bottom:8px;transform:none!important}}
 }}
 </style>
 <div id="kp">
@@ -273,40 +295,52 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
   </div></section>
 
 </div>
-<div class="kp-lb" role="dialog" aria-modal="true" aria-label="Clipping viewer">
+<div class="kp-lb" role="dialog" aria-modal="true" aria-labelledby="kp-lb-title">
   <button class="kp-lb__x" aria-label="Close">&times;</button>
-  <button class="kp-lb__prev" aria-label="Previous clipping">&#8249;</button>
-  <img class="kp-lb__img" alt="">
-  <div class="kp-lb__cap"></div>
-  <button class="kp-lb__next" aria-label="Next clipping">&#8250;</button>
+  <div class="kp-lb__box">
+    <figure class="kp-lb__fig"><img class="kp-lb__img" alt=""></figure>
+    <div class="kp-lb__panel">
+      <span class="kp-lb__grip" aria-hidden="true"></span>
+      <p class="kp-lb__city"></p>
+      <p class="kp-lb__meta"></p>
+      <h3 class="kp-lb__title" id="kp-lb-title"></h3>
+      <p class="kp-lb__desc"></p>
+      <a class="kp-lb__link" target="_blank" rel="noopener" hidden>Read online</a>
+      <div class="kp-lb__nav"><button class="kp-lb__prev">&#8249; Previous</button><span class="kp-lb__count"></span><button class="kp-lb__next">Next &#8250;</button></div>
+    </div>
+  </div>
 </div>
 <script>
 (function(){{
   var CLIPS={clip_data};
-  var root=document.getElementById('kp'), lb=document.querySelector('.kp-lb'), img=lb.querySelector('img'), cap=lb.querySelector('.kp-lb__cap');
+  var root=document.getElementById('kp'), lb=document.querySelector('.kp-lb'), box=lb.querySelector('.kp-lb__box'), img=lb.querySelector('.kp-lb__img'), fig=lb.querySelector('.kp-lb__fig');
+  var q=function(c){{return lb.querySelector(c)}}, F={{city:q('.kp-lb__city'),meta:q('.kp-lb__meta'),title:q('.kp-lb__title'),desc:q('.kp-lb__desc'),link:q('.kp-lb__link'),count:q('.kp-lb__count')}};
   document.body.appendChild(lb);
-  var chips=root.querySelectorAll('.kp-chip'), clips=root.querySelectorAll('.kp-clip'), cities=root.querySelectorAll('.kp-web__city');
+  var chips=root.querySelectorAll('.kp-chip'), clips=root.querySelectorAll('.kp-clip');
   var visible=[], cur=0, lastFocus=null;
   function filter(c){{
     chips.forEach(function(b){{var on=b.dataset.city===c;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on)}});
     clips.forEach(function(li){{li.hidden=!(c==='all'||li.dataset.city===c)}});
-    cities.forEach(function(d){{d.hidden=!(c==='all'||d.dataset.city===c); if(c!=='all'&&d.dataset.city===c) d.open=true}});
   }}
   chips.forEach(function(b){{b.addEventListener('click',function(){{filter(b.dataset.city)}})}});
-  function show(i){{cur=(i+visible.length)%visible.length;var d=CLIPS[visible[cur]];img.src=d.src;img.alt=d.pub+' clipping';
-    cap.innerHTML='<b>'+d.pub+'</b>'+d.gist+'<small>'+d.city+' · '+d.date+' · '+d.lang+'</small>'}}
+  function show(i){{cur=(i+visible.length)%visible.length;var d=CLIPS[visible[cur]];
+    img.src=d.src;img.alt=d.pub+' clipping: '+d.gist;
+    F.city.textContent=d.city;F.meta.textContent=d.pub+' · '+d.date+' · '+d.lang;F.title.textContent=d.gist;F.desc.textContent=d.desc;
+    if(d.url){{F.link.href=d.url;F.link.hidden=false}}else{{F.link.hidden=true;F.link.removeAttribute('href')}}
+    F.count.textContent=(cur+1)+' / '+visible.length;box.scrollTop=0;q('.kp-lb__panel').scrollTop=0}}
   function open(i){{visible=[].filter.call(clips,function(li){{return !li.hidden}}).map(function(li){{return +li.querySelector('button').dataset.i}});
-    lastFocus=document.activeElement;show(visible.indexOf(i));lb.classList.add('is-open');document.documentElement.style.overflow='hidden';lb.querySelector('.kp-lb__x').focus()}}
+    lastFocus=document.activeElement;show(visible.indexOf(i));lb.classList.add('is-open');document.documentElement.style.overflow='hidden';q('.kp-lb__x').focus()}}
   function close(){{lb.classList.remove('is-open');document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}}
   root.querySelectorAll('.kp-clip__btn').forEach(function(b){{b.addEventListener('click',function(){{open(+b.dataset.i)}})}});
-  lb.querySelector('.kp-lb__x').onclick=close;
-  lb.querySelector('.kp-lb__prev').onclick=function(){{show(cur-1)}};
-  lb.querySelector('.kp-lb__next').onclick=function(){{show(cur+1)}};
+  q('.kp-lb__x').onclick=close;
+  q('.kp-lb__prev').onclick=function(){{show(cur-1)}};
+  q('.kp-lb__next').onclick=function(){{show(cur+1)}};
   lb.addEventListener('click',function(e){{if(e.target===lb)close()}});
   document.addEventListener('keydown',function(e){{if(!lb.classList.contains('is-open'))return;
     if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)}});
-  var sx=null;lb.addEventListener('touchstart',function(e){{sx=e.touches[0].clientX}},{{passive:true}});
-  lb.addEventListener('touchend',function(e){{if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null}});
+  var sx=null,sy=null;fig.addEventListener('touchstart',function(e){{sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{{passive:true}});
+  fig.addEventListener('touchend',function(e){{if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1));sx=null}});
 }})();
 </script>
 </section>'''

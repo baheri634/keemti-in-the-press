@@ -3539,18 +3539,37 @@ html.mm-lock #shopify-section-sections--21058681962562__header {
 #kp .kp-web__city a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:1px solid var(--kp-line);background:#fff;text-decoration:none;color:var(--kp-ink);font-size:13px;transition:.2s}
 #kp .kp-web__city a:hover{border-color:var(--kp-green);color:var(--kp-green)}
 #kp .kp-web__city svg{width:12px;height:12px;flex:none;color:var(--kp-taupe)}
-/* lightbox */
-.kp-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(18,28,16,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 64px 24px}
+/* clipping viewer */
+.kp-lb{position:fixed;inset:0;z-index:2147483000;background:rgba(18,28,16,.94);display:none;align-items:center;justify-content:center;padding:40px}
 .kp-lb.is-open{display:flex}
-.kp-lb__img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-.kp-lb__cap{color:#f3ecdf;text-align:center;margin-top:16px;max-width:760px;font-size:14px;line-height:1.5}
-.kp-lb__cap b{font-family:var(--sweet-gothic-font);font-weight:400;letter-spacing:1.5px;text-transform:uppercase;display:block;color:#fff;font-size:16px}
-.kp-lb__cap small{display:block;color:#cfc3a8;letter-spacing:1.5px;text-transform:uppercase;font-size:11px;margin-top:6px}
-.kp-lb button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font-size:34px;line-height:1;padding:10px;opacity:.85}
-.kp-lb button:hover{opacity:1}
-.kp-lb__x{top:10px;right:16px}
-.kp-lb__prev{left:10px;top:50%;transform:translateY(-50%)}
-.kp-lb__next{right:10px;top:50%;transform:translateY(-50%)}
+.kp-lb *{box-sizing:border-box}
+.kp-lb__x{position:fixed;top:12px;right:16px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(18,28,16,.55);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.kp-lb__box{display:grid;grid-template-columns:minmax(0,1fr) 380px;width:100%;max-width:1280px;height:100%;max-height:860px;background:#fcf8f5;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.kp-lb__fig{margin:0;min-height:0;display:flex;align-items:center;justify-content:center;background:#efe9df;padding:24px;overflow:hidden}
+.kp-lb__img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 24px rgba(0,0,0,.18))}
+.kp-lb__panel{display:flex;flex-direction:column;padding:44px 36px 28px;overflow-y:auto;color:#2b2b2b;font-family:var(--text-font-family)}
+.kp-lb__grip{display:none}
+.kp-lb__city{font-family:var(--sweet-gothic-font);font-weight:var(--font-weight-regular);font-size:22px;letter-spacing:2px;text-transform:uppercase;color:#22381f;margin:0 0 8px}
+.kp-lb__meta{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#8a8170;margin:0 0 22px}
+.kp-lb__title{font-family:var(--text-font-family);font-size:18px;line-height:1.4;font-weight:400;letter-spacing:.3px;color:#22381f;margin:0 0 14px}
+.kp-lb__desc{font-size:14px;line-height:1.75;letter-spacing:.3px;color:#4a4a4a;margin:0 0 22px}
+.kp-lb__link{align-self:flex-start;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#22381f;text-decoration:underline;text-underline-offset:4px}
+.kp-lb__link[hidden]{display:none}
+.kp-lb__nav{margin-top:auto;padding-top:28px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid #e7e2d8}
+.kp-lb__nav button{background:none;border:0;padding:8px 0;font:inherit;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#22381f;cursor:pointer}
+.kp-lb__count{font-size:11px;letter-spacing:1.5px;color:#8a8170}
+@media (max-width:749px){
+.kp-lb{padding:0;display:none;align-items:stretch}
+.kp-lb.is-open{display:block}
+.kp-lb__box{display:block;height:100%;max-height:none;overflow-y:auto;overscroll-behavior:contain;background:transparent;box-shadow:none;-webkit-overflow-scrolling:touch}
+.kp-lb__fig{position:sticky;top:0;height:100vh;height:100svh;background:transparent;padding:64px 12px 170px}
+.kp-lb__panel{position:relative;margin-top:-150px;min-height:85vh;min-height:85svh;overflow:visible;padding:56px 22px 28px;
+  background:linear-gradient(to bottom,rgba(252,248,245,0) 0,rgba(252,248,245,.94) 40px,#fcf8f5 72px);}
+.kp-lb__grip{display:block;position:absolute;top:44px;left:50%;width:36px;height:3px;margin-left:-18px;border-radius:2px;background:#cfc6b6}
+.kp-lb__city{font-size:18px;margin-top:8px}
+.kp-lb__meta{margin-bottom:16px}
+.kp-lb__title{font-size:16px}
+}
 /* responsive */
 @media (max-width:1024px){#kp .kp-wall{grid-template-columns:repeat(3,1fr)}#kp .kp-web__city ul{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:749px){
@@ -3562,89 +3581,88 @@ html.mm-lock #shopify-section-sections--21058681962562__header {
 #kp .kp-web__city ul{grid-template-columns:1fr}
 #kp .kp-nat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}#kp .kp-nat::-webkit-scrollbar{display:none}#kp .kp-nat__card{flex:0 0 78%;scroll-snap-align:start}
 #kp .kp-web__city summary{grid-template-columns:1fr 20px}#kp .kp-web__count{grid-column:1;grid-row:auto}
-.kp-lb{padding:52px 8px 16px}.kp-lb__prev,.kp-lb__next{top:auto!important;bottom:8px;transform:none!important}
 }
 </style>
 <div id="kp">
   <section class="kp-sec kp-sec--first" aria-labelledby="kp-print-h"><div class="kp-wrap">
     <h1 class="kp-h" id="kp-print-h">In the <em>spotlight</em></h1>
     <div class="kp-chips" role="group" aria-label="Filter by city"><button class="kp-chip is-active" data-city="all" aria-pressed="true">All cities</button><button class="kp-chip" data-city="nashik" aria-pressed="false">Nashik</button><button class="kp-chip" data-city="bhavnagar" aria-pressed="false">Bhavnagar</button><button class="kp-chip" data-city="jaipur" aria-pressed="false">Jaipur</button><button class="kp-chip" data-city="ahmedabad" aria-pressed="false">Ahmedabad</button><button class="kp-chip" data-city="bhilai" aria-pressed="false">Bhilai</button><button class="kp-chip" data-city="jabalpur" aria-pressed="false">Jabalpur</button><button class="kp-chip" data-city="mumbai" aria-pressed="false">Mumbai</button><button class="kp-chip" data-city="bilaspur" aria-pressed="false">Bilaspur</button><button class="kp-chip" data-city="pune" aria-pressed="false">Pune</button></div>
-    <ul class="kp-wall" role="list"><li class="kp-clip" data-city="nashik">
-  <button class="kp-clip__btn" data-i="0" aria-label="Open clipping: Sakal, Nashik">
-    <span class="kp-clip__paper"><img src="clippings/sakal-nashik.jpg" alt="Sakal clipping: Keemti Jewels&#x27; new showroom opens" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Nashik</span><span class="kp-clip__tag">Marathi</span></span>
-    <span class="kp-clip__gist">Keemti Jewels&#x27; new showroom opens</span>
-    <span class="kp-clip__date">Sakal · 27 Nov 2026</span>
-  </button>
-</li><li class="kp-clip" data-city="nashik">
-  <button class="kp-clip__btn" data-i="1" aria-label="Open clipping: Gaokari, Nashik">
-    <span class="kp-clip__paper"><img src="clippings/gaokari-nashik.jpg" alt="Gaokari clipping: Keemti Jewels opens a new store in Nashik" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Nashik</span><span class="kp-clip__tag">Marathi</span></span>
-    <span class="kp-clip__gist">Keemti Jewels opens a new store in Nashik</span>
-    <span class="kp-clip__date">Gaokari · 26 Nov 2026</span>
-  </button>
-</li><li class="kp-clip kp-clip--wide kp-clip--strip" data-city="nashik">
-  <button class="kp-clip__btn" data-i="2" aria-label="Open clipping: Kesari, Nashik">
-    <span class="kp-clip__paper"><img src="clippings/kesari-nashik.jpg" alt="Kesari clipping: A special range of diamond jewellery, now in Nashik" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Nashik</span><span class="kp-clip__tag">Marathi</span></span>
-    <span class="kp-clip__gist">A special range of diamond jewellery, now in Nashik</span>
-    <span class="kp-clip__date">Kesari · 26 Nov 2026</span>
-  </button>
-</li><li class="kp-clip kp-clip--wide" data-city="bhavnagar">
-  <button class="kp-clip__btn" data-i="3" aria-label="Open clipping: Kesari, Bhavnagar">
-    <span class="kp-clip__paper"><img src="clippings/kesari-bhavnagar.jpg" alt="Kesari clipping: Keemti Jewels launches its second store, in Bhavnagar" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Bhavnagar</span><span class="kp-clip__tag">Gujarati</span></span>
-    <span class="kp-clip__gist">Keemti Jewels launches its second store, in Bhavnagar</span>
-    <span class="kp-clip__date">Kesari · 26 Nov 2026</span>
-  </button>
-</li><li class="kp-clip kp-clip--wide" data-city="bhavnagar">
-  <button class="kp-clip__btn" data-i="4" aria-label="Open clipping: Jai Hind, Bhavnagar">
-    <span class="kp-clip__paper"><img src="clippings/jai-hind-bhavnagar.jpg" alt="Jai Hind clipping: Second store in Bhavnagar strengthens Keemti’s presence in Gujarat" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Bhavnagar</span><span class="kp-clip__tag">Gujarati</span></span>
-    <span class="kp-clip__gist">Second store in Bhavnagar strengthens Keemti’s presence in Gujarat</span>
-    <span class="kp-clip__date">Jai Hind · 26 Nov 2026</span>
-  </button>
-</li><li class="kp-clip kp-clip--wide" data-city="bhavnagar">
-  <button class="kp-clip__btn" data-i="5" aria-label="Open clipping: Akila, Bhavnagar">
-    <span class="kp-clip__paper"><img src="clippings/akila-bhavnagar.jpg" alt="Akila clipping: Keemti Jewels begins its second store in Bhavnagar" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Bhavnagar</span><span class="kp-clip__tag">Gujarati</span></span>
-    <span class="kp-clip__gist">Keemti Jewels begins its second store in Bhavnagar</span>
-    <span class="kp-clip__date">Akila · 26 Nov 2026</span>
-  </button>
-</li><li class="kp-clip kp-clip--wide" data-city="jaipur">
-  <button class="kp-clip__btn" data-i="6" aria-label="Open clipping: Just Today, Jaipur">
-    <span class="kp-clip__paper"><img src="clippings/just-today-jaipur.jpg" alt="Just Today clipping: Keemti’s 17th store opens at Pacific Mall, Jaipur, ahead of the festive season" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Jaipur</span><span class="kp-clip__tag">Hindi</span></span>
-    <span class="kp-clip__gist">Keemti’s 17th store opens at Pacific Mall, Jaipur, ahead of the festive season</span>
-    <span class="kp-clip__date">Just Today · 13 Nov 2026</span>
-  </button>
-</li><li class="kp-clip" data-city="jaipur">
-  <button class="kp-clip__btn" data-i="7" aria-label="Open clipping: Dainik Bhaskar, Jaipur">
-    <span class="kp-clip__paper"><img src="clippings/dainik-bhaskar-jaipur.jpg" alt="Dainik Bhaskar clipping: Network expansion: Keemti Jewels’ 17th store opens in Jaipur" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Jaipur</span><span class="kp-clip__tag">Hindi</span></span>
-    <span class="kp-clip__gist">Network expansion: Keemti Jewels’ 17th store opens in Jaipur</span>
-    <span class="kp-clip__date">Dainik Bhaskar · Nov 2026</span>
-  </button>
-</li><li class="kp-clip kp-clip--wide" data-city="ahmedabad">
-  <button class="kp-clip__btn" data-i="8" aria-label="Open clipping: Divya Bhaskar, Ahmedabad">
-    <span class="kp-clip__paper"><img src="clippings/divya-bhaskar-ahmedabad.jpg" alt="Divya Bhaskar clipping: Keemti expands with India’s lowest per-carat diamond prices" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">Ahmedabad</span><span class="kp-clip__tag">Gujarati</span></span>
-    <span class="kp-clip__gist">Keemti expands with India’s lowest per-carat diamond prices</span>
-    <span class="kp-clip__date">Divya Bhaskar · 05 Nov 2026</span>
-  </button>
-</li><li class="kp-clip" data-city="ahmedabad">
-  <button class="kp-clip__btn" data-i="9" aria-label="Open clipping: Free Press Gujarat, Ahmedabad">
+    <ul class="kp-wall" role="list"><li class="kp-clip" data-city="ahmedabad">
+  <button class="kp-clip__btn" data-i="0" aria-label="Open clipping: Free Press Gujarat, Ahmedabad">
     <span class="kp-clip__paper"><img src="clippings/free-press-gujarat-ahmedabad.jpg" alt="Free Press Gujarat clipping: Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad" loading="lazy"></span>
     <span class="kp-clip__meta"><span class="kp-clip__pub">Ahmedabad</span><span class="kp-clip__tag">English</span></span>
     <span class="kp-clip__gist">Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad</span>
     <span class="kp-clip__date">Free Press Gujarat · 03 Nov 2026</span>
   </button>
 </li><li class="kp-clip" data-city="ahmedabad">
-  <button class="kp-clip__btn" data-i="10" aria-label="Open clipping: Western Times, Ahmedabad">
+  <button class="kp-clip__btn" data-i="1" aria-label="Open clipping: Western Times, Ahmedabad">
     <span class="kp-clip__paper"><img src="clippings/western-times-ahmedabad.jpg" alt="Western Times clipping: Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad" loading="lazy"></span>
     <span class="kp-clip__meta"><span class="kp-clip__pub">Ahmedabad</span><span class="kp-clip__tag">English</span></span>
     <span class="kp-clip__gist">Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad</span>
     <span class="kp-clip__date">Western Times · 03 Nov 2026</span>
+  </button>
+</li><li class="kp-clip" data-city="nashik">
+  <button class="kp-clip__btn" data-i="2" aria-label="Open clipping: Sakal, Nashik">
+    <span class="kp-clip__paper"><img src="clippings/sakal-nashik.jpg" alt="Sakal clipping: Keemti Jewels&#x27; new showroom opens" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Nashik</span><span class="kp-clip__tag">Marathi</span></span>
+    <span class="kp-clip__gist">Keemti Jewels&#x27; new showroom opens</span>
+    <span class="kp-clip__date">Sakal · 27 Nov 2026</span>
+  </button>
+</li><li class="kp-clip" data-city="nashik">
+  <button class="kp-clip__btn" data-i="3" aria-label="Open clipping: Gaokari, Nashik">
+    <span class="kp-clip__paper"><img src="clippings/gaokari-nashik.jpg" alt="Gaokari clipping: Keemti Jewels opens a new store in Nashik" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Nashik</span><span class="kp-clip__tag">Marathi</span></span>
+    <span class="kp-clip__gist">Keemti Jewels opens a new store in Nashik</span>
+    <span class="kp-clip__date">Gaokari · 26 Nov 2026</span>
+  </button>
+</li><li class="kp-clip kp-clip--wide kp-clip--strip" data-city="nashik">
+  <button class="kp-clip__btn" data-i="4" aria-label="Open clipping: Kesari, Nashik">
+    <span class="kp-clip__paper"><img src="clippings/kesari-nashik.jpg" alt="Kesari clipping: A special range of diamond jewellery, now in Nashik" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Nashik</span><span class="kp-clip__tag">Marathi</span></span>
+    <span class="kp-clip__gist">A special range of diamond jewellery, now in Nashik</span>
+    <span class="kp-clip__date">Kesari · 26 Nov 2026</span>
+  </button>
+</li><li class="kp-clip kp-clip--wide" data-city="bhavnagar">
+  <button class="kp-clip__btn" data-i="5" aria-label="Open clipping: Kesari, Bhavnagar">
+    <span class="kp-clip__paper"><img src="clippings/kesari-bhavnagar.jpg" alt="Kesari clipping: Keemti Jewels launches its second store, in Bhavnagar" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Bhavnagar</span><span class="kp-clip__tag">Gujarati</span></span>
+    <span class="kp-clip__gist">Keemti Jewels launches its second store, in Bhavnagar</span>
+    <span class="kp-clip__date">Kesari · 26 Nov 2026</span>
+  </button>
+</li><li class="kp-clip kp-clip--wide" data-city="bhavnagar">
+  <button class="kp-clip__btn" data-i="6" aria-label="Open clipping: Jai Hind, Bhavnagar">
+    <span class="kp-clip__paper"><img src="clippings/jai-hind-bhavnagar.jpg" alt="Jai Hind clipping: Second store in Bhavnagar strengthens Keemti’s presence in Gujarat" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Bhavnagar</span><span class="kp-clip__tag">Gujarati</span></span>
+    <span class="kp-clip__gist">Second store in Bhavnagar strengthens Keemti’s presence in Gujarat</span>
+    <span class="kp-clip__date">Jai Hind · 26 Nov 2026</span>
+  </button>
+</li><li class="kp-clip kp-clip--wide" data-city="bhavnagar">
+  <button class="kp-clip__btn" data-i="7" aria-label="Open clipping: Akila, Bhavnagar">
+    <span class="kp-clip__paper"><img src="clippings/akila-bhavnagar.jpg" alt="Akila clipping: Keemti Jewels begins its second store in Bhavnagar" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Bhavnagar</span><span class="kp-clip__tag">Gujarati</span></span>
+    <span class="kp-clip__gist">Keemti Jewels begins its second store in Bhavnagar</span>
+    <span class="kp-clip__date">Akila · 26 Nov 2026</span>
+  </button>
+</li><li class="kp-clip kp-clip--wide" data-city="jaipur">
+  <button class="kp-clip__btn" data-i="8" aria-label="Open clipping: Just Today, Jaipur">
+    <span class="kp-clip__paper"><img src="clippings/just-today-jaipur.jpg" alt="Just Today clipping: Keemti’s 17th store opens at Pacific Mall, Jaipur, ahead of the festive season" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Jaipur</span><span class="kp-clip__tag">Hindi</span></span>
+    <span class="kp-clip__gist">Keemti’s 17th store opens at Pacific Mall, Jaipur, ahead of the festive season</span>
+    <span class="kp-clip__date">Just Today · 13 Nov 2026</span>
+  </button>
+</li><li class="kp-clip" data-city="jaipur">
+  <button class="kp-clip__btn" data-i="9" aria-label="Open clipping: Dainik Bhaskar, Jaipur">
+    <span class="kp-clip__paper"><img src="clippings/dainik-bhaskar-jaipur.jpg" alt="Dainik Bhaskar clipping: Network expansion: Keemti Jewels’ 17th store opens in Jaipur" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Jaipur</span><span class="kp-clip__tag">Hindi</span></span>
+    <span class="kp-clip__gist">Network expansion: Keemti Jewels’ 17th store opens in Jaipur</span>
+    <span class="kp-clip__date">Dainik Bhaskar · Nov 2026</span>
+  </button>
+</li><li class="kp-clip kp-clip--wide" data-city="ahmedabad">
+  <button class="kp-clip__btn" data-i="10" aria-label="Open clipping: Divya Bhaskar, Ahmedabad">
+    <span class="kp-clip__paper"><img src="clippings/divya-bhaskar-ahmedabad.jpg" alt="Divya Bhaskar clipping: Keemti expands with India’s lowest per-carat diamond prices" loading="lazy"></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">Ahmedabad</span><span class="kp-clip__tag">Gujarati</span></span>
+    <span class="kp-clip__gist">Keemti expands with India’s lowest per-carat diamond prices</span>
+    <span class="kp-clip__date">Divya Bhaskar · 05 Nov 2026</span>
   </button>
 </li><li class="kp-clip kp-clip--wide" data-city="jabalpur">
   <button class="kp-clip__btn" data-i="11" aria-label="Open clipping: Dainik Jagran, Jabalpur">
@@ -3827,40 +3845,52 @@ html.mm-lock #shopify-section-sections--21058681962562__header {
   </div></section>
 
 </div>
-<div class="kp-lb" role="dialog" aria-modal="true" aria-label="Clipping viewer">
+<div class="kp-lb" role="dialog" aria-modal="true" aria-labelledby="kp-lb-title">
   <button class="kp-lb__x" aria-label="Close">&times;</button>
-  <button class="kp-lb__prev" aria-label="Previous clipping">&#8249;</button>
-  <img class="kp-lb__img" alt="">
-  <div class="kp-lb__cap"></div>
-  <button class="kp-lb__next" aria-label="Next clipping">&#8250;</button>
+  <div class="kp-lb__box">
+    <figure class="kp-lb__fig"><img class="kp-lb__img" alt=""></figure>
+    <div class="kp-lb__panel">
+      <span class="kp-lb__grip" aria-hidden="true"></span>
+      <p class="kp-lb__city"></p>
+      <p class="kp-lb__meta"></p>
+      <h3 class="kp-lb__title" id="kp-lb-title"></h3>
+      <p class="kp-lb__desc"></p>
+      <a class="kp-lb__link" target="_blank" rel="noopener" hidden>Read online</a>
+      <div class="kp-lb__nav"><button class="kp-lb__prev">&#8249; Previous</button><span class="kp-lb__count"></span><button class="kp-lb__next">Next &#8250;</button></div>
+    </div>
+  </div>
 </div>
 <script>
 (function(){
-  var CLIPS=[{"src": "clippings/sakal-nashik.jpg", "pub": "Sakal", "city": "Nashik", "date": "27 Nov 2026", "lang": "Marathi", "gist": "Keemti Jewels' new showroom opens"}, {"src": "clippings/gaokari-nashik.jpg", "pub": "Gaokari", "city": "Nashik", "date": "26 Nov 2026", "lang": "Marathi", "gist": "Keemti Jewels opens a new store in Nashik"}, {"src": "clippings/kesari-nashik.jpg", "pub": "Kesari", "city": "Nashik", "date": "26 Nov 2026", "lang": "Marathi", "gist": "A special range of diamond jewellery, now in Nashik"}, {"src": "clippings/kesari-bhavnagar.jpg", "pub": "Kesari", "city": "Bhavnagar", "date": "26 Nov 2026", "lang": "Gujarati", "gist": "Keemti Jewels launches its second store, in Bhavnagar"}, {"src": "clippings/jai-hind-bhavnagar.jpg", "pub": "Jai Hind", "city": "Bhavnagar", "date": "26 Nov 2026", "lang": "Gujarati", "gist": "Second store in Bhavnagar strengthens Keemti’s presence in Gujarat"}, {"src": "clippings/akila-bhavnagar.jpg", "pub": "Akila", "city": "Bhavnagar", "date": "26 Nov 2026", "lang": "Gujarati", "gist": "Keemti Jewels begins its second store in Bhavnagar"}, {"src": "clippings/just-today-jaipur.jpg", "pub": "Just Today", "city": "Jaipur", "date": "13 Nov 2026", "lang": "Hindi", "gist": "Keemti’s 17th store opens at Pacific Mall, Jaipur, ahead of the festive season"}, {"src": "clippings/dainik-bhaskar-jaipur.jpg", "pub": "Dainik Bhaskar", "city": "Jaipur", "date": "Nov 2026", "lang": "Hindi", "gist": "Network expansion: Keemti Jewels’ 17th store opens in Jaipur"}, {"src": "clippings/divya-bhaskar-ahmedabad.jpg", "pub": "Divya Bhaskar", "city": "Ahmedabad", "date": "05 Nov 2026", "lang": "Gujarati", "gist": "Keemti expands with India’s lowest per-carat diamond prices"}, {"src": "clippings/free-press-gujarat-ahmedabad.jpg", "pub": "Free Press Gujarat", "city": "Ahmedabad", "date": "03 Nov 2026", "lang": "English", "gist": "Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad"}, {"src": "clippings/western-times-ahmedabad.jpg", "pub": "Western Times", "city": "Ahmedabad", "date": "03 Nov 2026", "lang": "English", "gist": "Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad"}, {"src": "clippings/dainik-jagran-jabalpur.jpg", "pub": "Dainik Jagran", "city": "Jabalpur", "date": "04 Nov 2026", "lang": "Hindi", "gist": "Keemti Jewels opens in Jabalpur, grows its business in central India"}, {"src": "clippings/tarun-chhattisgarh-bhilai.jpg", "pub": "Tarun Chhattisgarh", "city": "Bhilai", "date": "02 Nov 2026", "lang": "Hindi", "gist": "Keemti Jewels opens a new store in Bhilai"}, {"src": "clippings/hari-bhoomi-bhilai.jpg", "pub": "Hari Bhoomi", "city": "Bhilai", "date": "30 Oct 2026", "lang": "Hindi", "gist": "Keemti Jewels opens its second Chhattisgarh store, in Bhilai"}, {"src": "clippings/people-samachar-jabalpur.jpg", "pub": "People’s Samachar", "city": "Jabalpur", "date": "31 Oct 2026", "lang": "Hindi", "gist": "Grand opening of a new lab-grown diamond jewellery showroom"}, {"src": "clippings/navabharat-jabalpur.jpg", "pub": "Navabharat", "city": "Jabalpur", "date": "29 Oct 2026", "lang": "Hindi", "gist": "Keemti Jewels launches in Jabalpur, expands across central India"}, {"src": "clippings/haribhoomi-jabalpur.jpg", "pub": "Haribhoomi", "city": "Jabalpur", "date": "29 Oct 2026", "lang": "Hindi", "gist": "New Jabalpur store extends Keemti into central India"}, {"src": "clippings/divya-bhaskar-borivali.jpg", "pub": "Divya Bhaskar", "city": "Mumbai · Borivali", "date": "01 Oct 2026", "lang": "Gujarati", "gist": "‘Keemti Jewels’ now in Borivali"}, {"src": "clippings/punyanagari-mumbai.jpg", "pub": "Punyanagari", "city": "Mumbai · Borivali", "date": "01 Oct 2026", "lang": "Marathi", "gist": "Keemti Jewellers’ new showroom"}, {"src": "clippings/kesari-mumbai.jpg", "pub": "Kesari", "city": "Mumbai · Borivali", "date": "30 Sep 2026", "lang": "Marathi", "gist": "Keemti Jewellers now in Borivali with a special showroom"}, {"src": "clippings/navabharat-mumbai.jpg", "pub": "Navabharat", "city": "Mumbai · Borivali", "date": "30 Sep 2026", "lang": "Hindi", "gist": "Borivali flagship inaugurated by MLA Sanjay Upadhyay"}, {"src": "clippings/peoples-samachar-bilaspur.jpg", "pub": "People’s Samachar", "city": "Bilaspur", "date": "Oct 2026", "lang": "Hindi", "gist": "Keemti Jewels enters Chhattisgarh with a new store in Bilaspur"}, {"src": "clippings/gaokari-pune.jpg", "pub": "Gaokari", "city": "Pune · Baner", "date": "Aug 2026", "lang": "Marathi", "gist": "Keemti’s second store in Baner, Pune, gives new momentum to its Maharashtra expansion"}];
-  var root=document.getElementById('kp'), lb=document.querySelector('.kp-lb'), img=lb.querySelector('img'), cap=lb.querySelector('.kp-lb__cap');
+  var CLIPS=[{"src": "clippings/free-press-gujarat-ahmedabad.jpg", "pub": "Free Press Gujarat", "city": "Ahmedabad", "date": "03 Nov 2026", "lang": "English", "gist": "Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad", "desc": "Covers Keemti's 13th store, at Jewel Park off CG Road in Ahmedabad. It explains how the brand's factory-direct, vertically integrated model brings certified lab-grown diamond jewellery to India's lowest per-carat prices. Founder Armaan Kothari calls the 13th store in four months proof of a growing market for jewellery that pairs design and quality with real value.", "url": ""}, {"src": "clippings/western-times-ahmedabad.jpg", "pub": "Western Times", "city": "Ahmedabad", "date": "03 Nov 2026", "lang": "English", "gist": "Keemti Jewels brings India’s lowest per-carat diamond prices to Ahmedabad", "desc": "Reports Keemti's Ahmedabad opening, its 13th store, at Jewel Park off CG Road. Founder Armaan Kothari describes Ahmedabad as a sophisticated, jewellery-aware market that is open to new ways of buying jewellery, and the launch as a strategic step into Gujarat.", "url": ""}, {"src": "clippings/sakal-nashik.jpg", "pub": "Sakal", "city": "Nashik", "date": "27 Nov 2026", "lang": "Marathi", "gist": "Keemti Jewels' new showroom opens", "desc": "Marathi daily Sakal announces Keemti's new showroom in Nashik. It highlights rings, earrings, pendants, bracelets and mangalsutras in 14K gold and 925 silver, factory-to-customer pricing, and lifetime buyback and exchange on eligible pieces, as shared by founder Armaan Kothari.", "url": ""}, {"src": "clippings/gaokari-nashik.jpg", "pub": "Gaokari", "city": "Nashik", "date": "26 Nov 2026", "lang": "Marathi", "gist": "Keemti Jewels opens a new store in Nashik", "desc": "Covers the launch of Keemti's Nashik store near Canada Corner, backed by the Kothari Group, Nikhil Kamath and Kavin Shah. Armaan Kothari speaks about bringing certified lab-grown diamonds and thoughtfully designed, affordable jewellery to more customers as the brand expands across Maharashtra.", "url": ""}, {"src": "clippings/kesari-nashik.jpg", "pub": "Kesari", "city": "Nashik", "date": "26 Nov 2026", "lang": "Marathi", "gist": "A special range of diamond jewellery, now in Nashik", "desc": "Notes shoppers' growing preference for modern design, quality and fair prices, and introduces Keemti as one of India's most trusted and affordable diamond jewellery brands, continuing its rapid expansion with a new store in Nashik.", "url": ""}, {"src": "clippings/kesari-bhavnagar.jpg", "pub": "Kesari", "city": "Bhavnagar", "date": "26 Nov 2026", "lang": "Gujarati", "gist": "Keemti Jewels launches its second store, in Bhavnagar", "desc": "A full feature on Keemti's second Gujarat store, in Bhavnagar, with a photo of the storefront. It covers the certified lab-grown range in 14K gold and 925 silver for everyday wear and occasions, the brand's direct-to-consumer model, lifetime buyback and exchange, and Armaan Kothari on Gujarat's deep bond with jewellery.", "url": ""}, {"src": "clippings/jai-hind-bhavnagar.jpg", "pub": "Jai Hind", "city": "Bhavnagar", "date": "26 Nov 2026", "lang": "Gujarati", "gist": "Second store in Bhavnagar strengthens Keemti’s presence in Gujarat", "desc": "Reports that the new Bhavnagar store strengthens Keemti's presence in Gujarat. It describes the certified lab-grown diamond range of rings, earrings, pendants, bracelets and mangalsutras in 14K gold and 925 silver, designed for everyday wear as well as weddings and festivals.", "url": "https://jaihindnewspaper.com/business/Jai-Hind-News-Paper-business-574107/?amp=1"}, {"src": "clippings/akila-bhavnagar.jpg", "pub": "Akila", "city": "Bhavnagar", "date": "26 Nov 2026", "lang": "Gujarati", "gist": "Keemti Jewels begins its second store in Bhavnagar", "desc": "Announces Keemti's second store in Bhavnagar. Founder Armaan Kothari says Gujarat has a deep connection with jewellery around weddings, festivals and family celebrations, and that the brand offers thoughtful design, certified diamonds and fair prices through its direct-to-consumer model.", "url": ""}, {"src": "clippings/just-today-jaipur.jpg", "pub": "Just Today", "city": "Jaipur", "date": "13 Nov 2026", "lang": "Hindi", "gist": "Keemti’s 17th store opens at Pacific Mall, Jaipur, ahead of the festive season", "desc": "Covers Keemti's 17th store, at Pacific Mall in Jaipur, opened ahead of the festive season, with a photo of the storefront. The brand, backed by the Kothari Group, Nikhil Kamath and Kavin Shah, brings designs for weddings, festivals and everyday wear, made through its factory-direct model.", "url": ""}, {"src": "clippings/dainik-bhaskar-jaipur.jpg", "pub": "Dainik Bhaskar", "city": "Jaipur", "date": "Nov 2026", "lang": "Hindi", "gist": "Network expansion: Keemti Jewels’ 17th store opens in Jaipur", "desc": "Reports the opening of Keemti's 17th store in Jaipur, where customers can also have jewellery made to their own choice. Armaan Kothari points to Jaipur's rich heritage of jewellery and craftsmanship, and the brand's control over every step from design to manufacturing.", "url": ""}, {"src": "clippings/divya-bhaskar-ahmedabad.jpg", "pub": "Divya Bhaskar", "city": "Ahmedabad", "date": "05 Nov 2026", "lang": "Gujarati", "gist": "Keemti expands with India’s lowest per-carat diamond prices", "desc": "Gujarati daily Divya Bhaskar reports Keemti's entry into Ahmedabad with India's lowest per-carat diamond prices. It notes the backing of the Kothari Group, Nikhil Kamath and Kavin Shah, and the brand's view of a strong, growing market for fine jewellery that combines design, quality and value.", "url": ""}, {"src": "clippings/dainik-jagran-jabalpur.jpg", "pub": "Dainik Jagran", "city": "Jabalpur", "date": "04 Nov 2026", "lang": "Hindi", "gist": "Keemti Jewels opens in Jabalpur, grows its business in central India", "desc": "Covers Keemti's new Jabalpur store, with a photo of the interior, as the brand grows in central India after 11 stores nationwide. Armaan Kothari calls Mahakaushal a key market. The range spans rings, earrings, pendants, bracelets and mangalsutras in 14K gold and 925 silver, with lifetime buyback and exchange on select pieces.", "url": ""}, {"src": "clippings/tarun-chhattisgarh-bhilai.jpg", "pub": "Tarun Chhattisgarh", "city": "Bhilai", "date": "02 Nov 2026", "lang": "Hindi", "gist": "Keemti Jewels opens a new store in Bhilai", "desc": "Reports Keemti's second Chhattisgarh store, in Bhilai, after Bilaspur, extending the brand's reach to Bhilai, Durg and nearby areas. It lists the 14K gold and 925 silver range and lifetime buyback and exchange, and gives the address on Nehru Nagar Main Road, near Agrasen Chowk.", "url": ""}, {"src": "clippings/hari-bhoomi-bhilai.jpg", "pub": "Hari Bhoomi", "city": "Bhilai", "date": "30 Oct 2026", "lang": "Hindi", "gist": "Keemti Jewels opens its second Chhattisgarh store, in Bhilai", "desc": "Reports the opening of Keemti's store in Bhilai, its second in Chhattisgarh, with a photo of the green Keemti storefront.", "url": ""}, {"src": "clippings/people-samachar-jabalpur.jpg", "pub": "People’s Samachar", "city": "Jabalpur", "date": "31 Oct 2026", "lang": "Hindi", "gist": "Grand opening of a new lab-grown diamond jewellery showroom", "desc": "Covers the grand opening of Keemti's Jabalpur showroom, the brand's 12th store. It describes the certified lab-grown range in 14K gold and 925 silver for daily wear, office and special occasions, and gives the address at Chhabra Complex near Katanga Tiraha. Armaan Kothari calls the city an important step for central India.", "url": ""}, {"src": "clippings/navabharat-jabalpur.jpg", "pub": "Navabharat", "city": "Jabalpur", "date": "29 Oct 2026", "lang": "Hindi", "gist": "Keemti Jewels launches in Jabalpur, expands across central India", "desc": "Reports Keemti's Jabalpur launch as the brand expands across central India after 11 stores, with photos of the store. It covers the certified lab-grown range of rings, earrings, pendants, bracelets and mangalsutras in 14K gold and 925 silver.", "url": ""}, {"src": "clippings/haribhoomi-jabalpur.jpg", "pub": "Haribhoomi", "city": "Jabalpur", "date": "29 Oct 2026", "lang": "Hindi", "gist": "New Jabalpur store extends Keemti into central India", "desc": "Covers the new Jabalpur store and Keemti's growth in central India, with a photo of the storefront. It describes the certified lab-grown range in 14K gold and 925 silver and the brand's factory-direct model with transparent pricing.", "url": ""}, {"src": "clippings/divya-bhaskar-borivali.jpg", "pub": "Divya Bhaskar", "city": "Mumbai", "date": "01 Oct 2026", "lang": "Gujarati", "gist": "‘Keemti Jewels’ now in Borivali", "desc": "Gujarati daily Divya Bhaskar reports Keemti's second Mumbai flagship, in Sundar Nagar, Borivali West, inaugurated in the presence of Borivali MLA Sanjay Upadhyay, and calls it a milestone in the brand's fast-growing retail journey.", "url": ""}, {"src": "clippings/punyanagari-mumbai.jpg", "pub": "Punyanagari", "city": "Mumbai", "date": "01 Oct 2026", "lang": "Marathi", "gist": "Keemti Jewellers’ new showroom", "desc": "Announces Keemti's second showroom in Borivali West, Mumbai. Under founder Armaan Kothari, the brand aims to expand rapidly across India, with a target of 88 new showrooms by December 2026.", "url": ""}, {"src": "clippings/kesari-mumbai.jpg", "pub": "Kesari", "city": "Mumbai", "date": "30 Sep 2026", "lang": "Marathi", "gist": "Keemti Jewellers now in Borivali with a special showroom", "desc": "Reports the inauguration of Keemti's Borivali West showroom, its second in Mumbai, by Borivali MLA and Mumbai BJP general secretary Sanjay Upadhyay, and calls it an important milestone in the brand's expansion.", "url": ""}, {"src": "clippings/navabharat-mumbai.jpg", "pub": "Navabharat", "city": "Mumbai", "date": "30 Sep 2026", "lang": "Hindi", "gist": "Borivali flagship inaugurated by MLA Sanjay Upadhyay", "desc": "Covers the inauguration of Keemti's second Mumbai flagship in Borivali West by MLA Sanjay Upadhyay. Armaan Kothari says Mumbai has always been a key market, and that the brand wants to change how people buy and experience diamond jewellery.", "url": ""}, {"src": "clippings/peoples-samachar-bilaspur.jpg", "pub": "People’s Samachar", "city": "Bilaspur", "date": "Oct 2026", "lang": "Hindi", "gist": "Keemti Jewels enters Chhattisgarh with a new store in Bilaspur", "desc": "Reports Keemti's entry into Chhattisgarh with a new store on Link Road in Bilaspur, with a photo of the store. It notes the backing of the Kothari Group, Nikhil Kamath and Kavin Shah, the certified lab-grown range, and the brand's plans for more stores across India.", "url": ""}, {"src": "clippings/gaokari-pune.jpg", "pub": "Gaokari", "city": "Pune", "date": "Aug 2026", "lang": "Marathi", "gist": "Keemti’s second store in Baner, Pune, gives new momentum to its Maharashtra expansion", "desc": "Covers Keemti's second Pune store, in Baner, with a photo of the store. It is the brand's third store in Maharashtra after its Andheri flagship and Kharadi in Pune. It is backed by the Kothari Group, Nikhil Kamath and Kavin Shah, and offers certified lab-grown jewellery for everyday wear and celebrations.", "url": ""}];
+  var root=document.getElementById('kp'), lb=document.querySelector('.kp-lb'), box=lb.querySelector('.kp-lb__box'), img=lb.querySelector('.kp-lb__img'), fig=lb.querySelector('.kp-lb__fig');
+  var q=function(c){return lb.querySelector(c)}, F={city:q('.kp-lb__city'),meta:q('.kp-lb__meta'),title:q('.kp-lb__title'),desc:q('.kp-lb__desc'),link:q('.kp-lb__link'),count:q('.kp-lb__count')};
   document.body.appendChild(lb);
-  var chips=root.querySelectorAll('.kp-chip'), clips=root.querySelectorAll('.kp-clip'), cities=root.querySelectorAll('.kp-web__city');
+  var chips=root.querySelectorAll('.kp-chip'), clips=root.querySelectorAll('.kp-clip');
   var visible=[], cur=0, lastFocus=null;
   function filter(c){
     chips.forEach(function(b){var on=b.dataset.city===c;b.classList.toggle('is-active',on);b.setAttribute('aria-pressed',on)});
     clips.forEach(function(li){li.hidden=!(c==='all'||li.dataset.city===c)});
-    cities.forEach(function(d){d.hidden=!(c==='all'||d.dataset.city===c); if(c!=='all'&&d.dataset.city===c) d.open=true});
   }
   chips.forEach(function(b){b.addEventListener('click',function(){filter(b.dataset.city)})});
-  function show(i){cur=(i+visible.length)%visible.length;var d=CLIPS[visible[cur]];img.src=d.src;img.alt=d.pub+' clipping';
-    cap.innerHTML='<b>'+d.pub+'</b>'+d.gist+'<small>'+d.city+' · '+d.date+' · '+d.lang+'</small>'}
+  function show(i){cur=(i+visible.length)%visible.length;var d=CLIPS[visible[cur]];
+    img.src=d.src;img.alt=d.pub+' clipping: '+d.gist;
+    F.city.textContent=d.city;F.meta.textContent=d.pub+' · '+d.date+' · '+d.lang;F.title.textContent=d.gist;F.desc.textContent=d.desc;
+    if(d.url){F.link.href=d.url;F.link.hidden=false}else{F.link.hidden=true;F.link.removeAttribute('href')}
+    F.count.textContent=(cur+1)+' / '+visible.length;box.scrollTop=0;q('.kp-lb__panel').scrollTop=0}
   function open(i){visible=[].filter.call(clips,function(li){return !li.hidden}).map(function(li){return +li.querySelector('button').dataset.i});
-    lastFocus=document.activeElement;show(visible.indexOf(i));lb.classList.add('is-open');document.documentElement.style.overflow='hidden';lb.querySelector('.kp-lb__x').focus()}
+    lastFocus=document.activeElement;show(visible.indexOf(i));lb.classList.add('is-open');document.documentElement.style.overflow='hidden';q('.kp-lb__x').focus()}
   function close(){lb.classList.remove('is-open');document.documentElement.style.overflow='';if(lastFocus)lastFocus.focus()}
   root.querySelectorAll('.kp-clip__btn').forEach(function(b){b.addEventListener('click',function(){open(+b.dataset.i)})});
-  lb.querySelector('.kp-lb__x').onclick=close;
-  lb.querySelector('.kp-lb__prev').onclick=function(){show(cur-1)};
-  lb.querySelector('.kp-lb__next').onclick=function(){show(cur+1)};
+  q('.kp-lb__x').onclick=close;
+  q('.kp-lb__prev').onclick=function(){show(cur-1)};
+  q('.kp-lb__next').onclick=function(){show(cur+1)};
   lb.addEventListener('click',function(e){if(e.target===lb)close()});
   document.addEventListener('keydown',function(e){if(!lb.classList.contains('is-open'))return;
     if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-  var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-  lb.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)show(cur+(dx<0?1:-1));sx=null});
+  var sx=null,sy=null;fig.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+  fig.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(cur+(dx<0?1:-1));sx=null});
 })();
 </script>
 </section><div id="shopify-section-sections--21058681831490__section_header_dnCpDB" class="shopify-section shopify-section-group-footer-group"><div class="section-header-custom section-sections--21058681831490__section_header_dnCpDB-padding">
