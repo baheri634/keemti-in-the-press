@@ -17,6 +17,8 @@ CITIES = [  # key, label, store note
     ('bhilai', 'Bhilai', 'Chhattisgarh'),
     ('jabalpur', 'Jabalpur', 'Madhya Pradesh · 12th store'),
     ('mumbai', 'Mumbai · Borivali', 'Maharashtra · 2nd Mumbai flagship'),
+    ('bilaspur', 'Bilaspur', 'Chhattisgarh'),
+    ('pune', 'Pune · Baner', 'Maharashtra'),
 ]
 
 # file, publication, city, date, language, English gist of the headline, featured (wide card)
@@ -42,6 +44,8 @@ CLIPS = [
     ('punyanagari-mumbai.jpg', 'Punyanagari', 'mumbai', '01 Oct 2026', 'Marathi', 'Keemti Jewellers’ new showroom', 0),
     ('kesari-mumbai.jpg', 'Kesari', 'mumbai', '30 Sep 2026', 'Marathi', 'Keemti Jewellers now in Borivali with a special showroom', 0),
     ('navabharat-mumbai.jpg', 'Navabharat', 'mumbai', '30 Sep 2026', 'Hindi', 'Borivali flagship inaugurated by MLA Sanjay Upadhyay', 0),
+    ('peoples-samachar-bilaspur.jpg', 'People’s Samachar', 'bilaspur', 'Oct 2026', 'Hindi', 'Keemti Jewels enters Chhattisgarh with a new store in Bilaspur', 0),
+    ('gaokari-pune.jpg', 'Gaokari', 'pune', 'Aug 2026', 'Marathi', 'Keemti’s second store in Baner, Pune, gives new momentum to its Maharashtra expansion', 0),
 ]
 
 PRETTY = {  # domain -> outlet name
@@ -90,7 +94,7 @@ def online_for(city):
 
 e = html.escape
 print_total = sum(len(v['atts']) for v in cov.values())
-online = {c: online_for(c) for c, *_ in CITIES}
+online = {c: online_for(c) for c, *_ in CITIES if c in cov or c == 'mumbai'}
 online_total = sum(len(v) for v in online.values()) + len(national)
 city_label = {c: l for c, l, _ in CITIES}
 
@@ -142,11 +146,11 @@ for c in national:
         continue
     nat.append(card(c['url'], c['title'], c['date'], c['logo'], c['alt'], also=folded if c is lead else ()))
 for c in cur['featured_add']:
-    nat.append(card(c['url'], c['title'], c['date'], pub=c['pub'], also=[tuple(x) for x in c.get('also', [])]))
+    nat.append(card(c['url'], c['title'], c['date'], logo=c.get('logo'), alt=c['pub'], pub=c['pub'], also=[tuple(x) for x in c.get('also', [])]))
 
 CITY_NAME = {'nashik': 'Nashik', 'bhilai': 'Bhilai', 'jabalpur': 'Jabalpur', 'bilaspur': 'Bilaspur', 'mumbai': 'Mumbai',
              'indore': 'Indore', 'gurgaon': 'Gurgaon', 'pune': 'Pune'}
-web = [card(o['url'], o['title'], o['date'], pub=o['pub'], also=[tuple(x) for x in o.get('also', [])], city=CITY_NAME[o['city']])
+web = [card(o['url'], o['title'], o['date'], logo=o.get('logo'), alt=o['pub'], pub=o['pub'], also=[tuple(x) for x in o.get('also', [])], city=CITY_NAME[o['city']])
        for o in cur['online']]
 
 clip_data = json.dumps([dict(src=f'clippings/{f}', pub=p, city=city_label[c], date=d, lang=l, gist=g) for f, p, c, d, l, g, _ in CLIPS], ensure_ascii=False)
@@ -310,6 +314,11 @@ out = re.sub(r'url\((["\']?)/(?!/)', r'url(\1https://keemtijewels.com/', out)
 # canonical / robots: this is a preview, keep it out of search
 out = re.sub(r'<link rel="canonical"[^>]*>', '<link rel="canonical" href="https://keemtijewels.com/pages/in-the-press">', out)
 out = out.replace('<head>', '<head>\n<meta name="robots" content="noindex, nofollow">', 1)
+# warm up Adobe Fonts so headings don't flash the fallback font on a cold load
+PRELOAD = ('<link rel="preconnect" href="https://use.typekit.net" crossorigin>'
+           '<link rel="preload" as="font" type="font/woff2" crossorigin href="https://use.typekit.net/af/d55503/00000000000000007735c77f/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&amp;fvd=n4&amp;v=3">'
+           '<link rel="preload" as="font" type="font/woff2" crossorigin href="https://use.typekit.net/af/09c3e9/0000000000000000775a8e4f/31/l?primer=7cdcb44be4a7db8877ffa5c0007b8dd865b3bbc383831fe2ea177f62257a9191&amp;fvd=i4&amp;v=3">')
+out = out.replace('<meta name="robots" content="noindex, nofollow">', '<meta name="robots" content="noindex, nofollow">' + PRELOAD, 1)
 
 # Instafeed only loads on the shop's own domain; hide its empty block on the off-site preview
 out = out.replace('</head>', '<style>.shopify-section:has(#insta-feed){display:none!important}</style></head>', 1)
