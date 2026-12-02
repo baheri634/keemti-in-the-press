@@ -322,6 +322,32 @@ out = out.replace('<meta name="robots" content="noindex, nofollow">', '<meta nam
 
 # Instafeed only loads on the shop's own domain; hide its empty block on the off-site preview
 out = out.replace('</head>', '<style>.shopify-section:has(#insta-feed){display:none!important}</style></head>', 1)
+# ---------- preview-only loading screen ----------
+# Lives outside the press section (head + top of body), so copying the section markup never brings it along.
+# Also guarded by hostname: it does nothing on keemtijewels.com, any *.myshopify.com store or Shopify theme preview.
+LOADER_HEAD = '''<script>(function(){var h=location.hostname;
+if(/(^|\\.)keemtijewels\\.com$|\\.myshopify\\.com$|\\.shopifypreview\\.com$/.test(h)||window.Shopify&&Shopify.designMode)return;
+document.documentElement.className+=' kp-preview-loading';
+function done(){var d=document.documentElement;if(d.className.indexOf('kp-preview-loading')<0)return;
+d.className=d.className.replace(' kp-preview-loading',' kp-preview-loaded');
+setTimeout(function(){d.className=d.className.replace(' kp-preview-loaded','')},600)}
+var fonts=document.fonts?document.fonts.ready:Promise.resolve();
+var page=new Promise(function(r){if(document.readyState==='complete')r();else window.addEventListener('load',r)});
+Promise.all([fonts,page]).then(function(){setTimeout(done,250)});
+setTimeout(done,4000);})();</script>
+<style>
+html.kp-preview-loading,html.kp-preview-loading body{overflow:hidden!important}
+html.kp-preview-loading::before,html.kp-preview-loaded::before{content:"";position:fixed;inset:0;z-index:2147483646;background:rgb(55,76,34) url("https://keemtijewels.com/cdn/shop/files/Logo.png?v=1765173392&width=320") center calc(50% - 14px)/160px auto no-repeat;transition:opacity .5s ease}
+html.kp-preview-loading::after,html.kp-preview-loaded::after{content:"";position:fixed;z-index:2147483647;left:50%;top:calc(50% + 26px);width:120px;height:1px;margin-left:-60px;background:linear-gradient(90deg,transparent 0,#f3ecdf 35%,#f3ecdf 55%,transparent 90%) rgba(243,236,223,.2);background-size:200% 100%;animation:kpBar 1.2s linear infinite;transition:opacity .5s ease}
+html.kp-preview-loaded::before,html.kp-preview-loaded::after{opacity:0;pointer-events:none}
+@keyframes kpBar{from{background-position:100% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){html.kp-preview-loading::after{animation:none}}
+</style>'''
+LOADER_BODY = ('<div id="kp-preview-loader" aria-hidden="true">'
+               '<img src="https://keemtijewels.com/cdn/shop/files/Logo.png?v=1765173392&amp;width=320" alt="">'
+               '<span></span></div>')
+out = out.replace('</head>', LOADER_HEAD + '</head>', 1)
+
 (ROOT / 'index.html').write_text(out, encoding='utf-8')
 print('ok', len(out), 'clips', len(CLIPS), 'print', print_total, 'online', online_total)
 for c in online: print(c, len(online[c]), [n for n, _ in online[c]][:6])
