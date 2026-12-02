@@ -1,0 +1,32 @@
+{
+ "_rule": "Kept: DataForSEO domain rank >= 45 and spam score <= 20, plus editorial calls (see README). Syndicated copies of one release are folded into one card via 'also'.",
+ "featured_add": [
+  {"pub": "Vogue India", "date": "September 2026", "title": "8 wedding gifts that go beyond the usual hamper", "url": "https://www.vogue.in/shopping/promotion/8-wedding-gifts-that-go-beyond-the-usual-hamper",
+   "also": [["Vogue India · Wedding gifting guide", "https://www.vogue.in/shopping/wedding-gifting-guide"]]},
+  {"pub": "Femina", "date": "October 2026", "title": "The statement jewellery pieces to bookmark this festive season", "url": "https://www.femina.in/fashion/celeb-style/the-statement-jewellery-pieces-to-bookmark-for-that-elegance-this-festive-season-291660-12.html"},
+  {"pub": "Elle India", "date": "August 2026", "title": "How Amazon India is shaping the future of fine jewellery with lab-grown diamonds", "url": "https://elle.in/jewellery/how-amazon-india-is-shaping-the-future-of-fine-jewellery-with-lab-grown-diamonds-12235519"},
+  {"pub": "BusinessWorld", "date": "September 2026", "title": "Brand prestige to individuality: how personalisation is reshaping India's luxury market", "url": "https://www.businessworld.in/article/brand-prestige-to-individuality-how-personalisation-is-reshaping-india-s-luxury-market-621847"},
+  {"pub": "The Pioneer", "date": "November 2026", "title": "Keemti Jewels eyes tier 2 and tier 3 markets for expansion", "url": "https://dailypioneer.com/india/keemti-jewels-eyes-tier-2-3-markets-for-expansion"},
+  {"pub": "Luxebook", "date": "July 2026", "title": "India's luxury retail landscape is booming, one store at a time", "url": "https://luxebook.in/indias-luxury-retail-landscape-is-booming-one-store-at-a-time/"},
+  {"pub": "MissMalini", "date": "August 2026", "title": "12 Rakhi gifts that say more than “I grabbed this last minute”", "url": "https://www.missmalini.com/2026/08/26/12-rakhi-gifts-that-say-more-than-i-grabbed-this-last-minute"},
+  {"pub": "Manifest", "date": "August 2026", "title": "Mangalsutra styles for modern brides", "url": "https://www.manifestmagazine.in/fashion-beauty/mangalsutra-styles-for-modern-brides"},
+  {"pub": "Images BoF", "date": "August 2026", "title": "Keemti Jewels launches its 11th store in Gurgaon", "url": "https://www.imagesbof.in/keemti-jewels-launches-its-11th-store-in-gurgaon/"}
+ ],
+ "featured_syndicated": {
+  "lead": "ANI News",
+  "fold": ["The Wire", "Tribune India", "Business Standard"],
+  "extra": [["Lokmat Times", "https://www.lokmattimes.com/business/four-months-eleven-stores-keemtis-rapid-rise-signals-bold-retail-ambitions-eyes-88-stores-by-year-end/"]]
+ },
+ "online": [
+  {"city": "nashik", "pub": "Janta Se Rishta", "date": "November 2026", "title": "Keemti expands in Maharashtra with a new store in Nashik", "url": "https://jantaserishta.com/local/maharashtra/expanding-its-reach-in-maharashtra-a-new-store-for-precious-jewels-has-been-launched-in-nashik-4937974"},
+  {"city": "bhilai", "pub": "JewelBuzz", "date": "November 2026", "title": "Keemti Jewels continues its Chhattisgarh expansion with a new store in Bhilai", "url": "https://jewelbuzz.in/keemti-jewels-continues-retail-expansion-in-chhattisgarh-with-new-store-launch-in-bhilai/",
+   "also": [["Chhattisgarh 24 News", "https://chhattisgarh-24-news.com/new-store-for-precious-jewels-launched-in-bhilai/"]]},
+  {"city": "jabalpur", "pub": "JewelBuzz", "date": "October 2026", "title": "Keemti Jewels enters Madhya Pradesh's Jabalpur, expanding across central India", "url": "https://jewelbuzz.in/keemti-jewels-enters-madhya-pradesh-with-new-store-in-jabalpur-expanding-its-retail-presence-across-central-india/"},
+  {"city": "bilaspur", "pub": "Janta Se Rishta", "date": "October 2026", "title": "Keemti Jewels enters Chhattisgarh with a new store in Bilaspur", "url": "https://jantaserishta.com/uncategorized/keemti-jewels-has-entered-chhattisgarh-by-opening-a-new-store-in-bilaspur-4886791"},
+  {"city": "mumbai", "pub": "Gujarati Mid-day", "date": "September 2026", "title": "Keemti Jewels expands its Mumbai presence with a new store in Borivali", "url": "https://www.gujaratimidday.com/news/mumbai-news/article/keemti-jewels-expands-mumbai-presence-with-new-lab-grown-diamond-jewellery-store-in-borivali-279947",
+   "also": [["ABP Asmita", "https://gujarati.abplive.com/brand-wire/keemti-jewels-in-borivali-mumbai-store-inauguration-991974"], ["Ahmedabad Mirror", "https://www.ahmedabadmirror.com/keemti-jewels-on-the-path-of-rapid-progress-now-inaugurated-in-borivali/81922562.html"], ["VTV Gujarati", "https://www.vtvgujarati.com/news-details/keemti-jewels-second-flagship-store-borivali-mumbai"], ["Navgujarat Samay", "https://navgujaratsamay.com/keemti-jewels-marks-its-arrival-in-borivali-with-the-store-inauguration/309503.html"], ["Satya Day", "https://www.satyaday.com/kimati-jewels-borivali-flagship-store-launch/"], ["Loktej", "https://www.loktej.com/article/152226/precious-jewels-on-the-path-of-rapid-progress-%E2%80%93-now"]]},
+  {"city": "indore", "pub": "JewelBuzz", "date": "August 2026", "title": "Keemti strengthens its Indore presence with a second store at Scheme No. 140", "url": "https://jewelbuzz.in/keemti-strengthens-indore-presence-with-second-store-at-scheme-no-140/"},
+  {"city": "gurgaon", "pub": "JewelBuzz", "date": "August 2026", "title": "Keemti Jewels launches its new store in Gurgaon", "url": "https://jewelbuzz.in/keemti-jewels-launches-its-new-store-in-gurgaon/"},
+  {"city": "pune", "pub": "Navarashtra", "date": "August 2026", "title": "Keemti's second Pune store in Baner gives fresh impetus to its Maharashtra expansion", "url": "https://www.navarashtra.com/business/kimati-brand-second-store-in-pune-baner-gives-fresh-impetus-to-expansion-in-maharashtra-business-news-1301038.html"}
+ ]
+}

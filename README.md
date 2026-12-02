@@ -9,3 +9,6 @@ The page is a copy of the live page with only the press section replaced, so the
 - `build.py`: rebuilds `index.html` from `data/press.html` (live page snapshot) and `data/coverage.json`
 
 The Instagram feed block is hidden on this preview because it only loads on keemtijewels.com. The preview is set to `noindex`.
+
+## Publisher curation
+Online and national links are vetted with DataForSEO (`data/publisher_scores.json`): kept when domain rank is 45+ and spam score is 20 or below, with editorial overrides (Dailyhunt dropped as an aggregator, republicnewstoday.com dropped as a lookalike, MissMalini, Luxebook and the client's existing trade titles kept). Copies of the same syndicated release are folded into one card under "Also in". The kept list is `data/curated.json`.

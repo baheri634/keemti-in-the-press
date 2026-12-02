@@ -114,21 +114,40 @@ for i, (f, pub, city, date, lang, gist, wide) in enumerate(CLIPS):
   </button>
 </li>''')
 
+cur = json.loads((ROOT / 'data/curated.json').read_text(encoding='utf-8'))
+ARROW = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>'
+
+
+def card(url, title, date=None, logo=None, alt=None, pub=None, also=(), city=None):
+    head = (f'<span class="kp-nat__logo"><img src="{e(logo)}" alt="{e(alt)}" loading="lazy"></span>' if logo
+            else f'<span class="kp-nat__pub">{e(pub)}</span>')
+    meta = ' · '.join(x for x in (city, date) if x)
+    also_html = ''
+    if also:
+        also_html = '<p class="kp-nat__also">Also in ' + ', '.join(
+            f'<a href="{e(u)}" target="_blank" rel="noopener">{e(n)}</a>' for n, u in also) + '</p>'
+    return f'''<li class="kp-nat__card"><a class="kp-nat__main" href="{e(url)}" target="_blank" rel="noopener">
+  {head}{f'<span class="kp-nat__date">{e(meta)}</span>' if meta else ''}
+  <span class="kp-nat__title">{e(title)}</span>
+  <span class="kp-nat__cta">Read article</span></a>{also_html}</li>'''
+
+
+# national & trade: client's existing cards (syndicated ANI release folded into one), plus vetted additions
+synd = cur['featured_syndicated']
+lead = next(c for c in national if c['alt'] == synd['lead'])
+folded = [(c['alt'], c['url']) for c in national if c['alt'] in synd['fold']] + [tuple(x) for x in synd['extra']]
 nat = []
 for c in national:
-    nat.append(f'''<li class="kp-nat__card"><a href="{e(c['url'])}" target="_blank" rel="noopener">
-  <span class="kp-nat__logo"><img src="{e(c['logo'])}" alt="{e(c['alt'])}" loading="lazy"></span>
-  {f'<span class="kp-nat__date">{e(c["date"])}</span>' if c['date'] else ''}
-  <span class="kp-nat__title">{e(c['title'])}</span>
-  <span class="kp-nat__cta">Read article</span></a></li>''')
+    if c['alt'] in synd['fold']:
+        continue
+    nat.append(card(c['url'], c['title'], c['date'], c['logo'], c['alt'], also=folded if c is lead else ()))
+for c in cur['featured_add']:
+    nat.append(card(c['url'], c['title'], c['date'], pub=c['pub'], also=[tuple(x) for x in c.get('also', [])]))
 
-web = []
-for c, l, note in CITIES:
-    links = ''.join(f'<li><a href="{e(u)}" target="_blank" rel="noopener"><span>{e(n)}</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9l6-6M4 3h5v5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></a></li>' for n, u in online[c])
-    web.append(f'''<details class="kp-web__city" data-city="{c}"{' open' if c in ('nashik',) else ''}>
-  <summary><span class="kp-web__name">{e(l)}</span><span class="kp-web__count">{len(online[c])} {'story' if len(online[c]) == 1 else 'stories'} · {len(cov['borivali']['atts']) + 1 if c == 'mumbai' else len(cov[c]['atts'])} in print</span></summary>
-  <ul>{links}</ul>
-</details>''')
+CITY_NAME = {'nashik': 'Nashik', 'bhilai': 'Bhilai', 'jabalpur': 'Jabalpur', 'bilaspur': 'Bilaspur', 'mumbai': 'Mumbai',
+             'indore': 'Indore', 'gurgaon': 'Gurgaon', 'pune': 'Pune'}
+web = [card(o['url'], o['title'], o['date'], pub=o['pub'], also=[tuple(x) for x in o.get('also', [])], city=CITY_NAME[o['city']])
+       for o in cur['online']]
 
 clip_data = json.dumps([dict(src=f'clippings/{f}', pub=p, city=city_label[c], date=d, lang=l, gist=g) for f, p, c, d, l, g, _ in CLIPS], ensure_ascii=False)
 
@@ -169,8 +188,12 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-clip__date{{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);margin-top:10px}}
 /* national */
 #kp .kp-nat{{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}}
-#kp .kp-nat__card a{{display:flex;flex-direction:column;height:100%;padding:24px 22px;background:#fff;border:1px solid var(--kp-line);text-decoration:none;color:inherit;transition:border-color .2s}}
-#kp .kp-nat__card a:hover{{border-color:var(--kp-green)}}
+#kp .kp-nat__card{{display:flex;flex-direction:column;background:#fff;border:1px solid var(--kp-line);transition:border-color .2s}}
+#kp .kp-nat__card:hover{{border-color:var(--kp-green)}}
+#kp .kp-nat__main{{display:flex;flex-direction:column;flex:1;padding:24px 22px;text-decoration:none;color:inherit}}
+#kp .kp-nat__pub{{height:28px;margin-bottom:16px;display:flex;align-items:center;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--kp-green);font-weight:600}}
+#kp .kp-nat__also{{margin:-8px 22px 20px;padding-top:12px;border-top:1px solid var(--kp-line);font-size:12px;line-height:1.6;color:var(--kp-taupe);letter-spacing:.3px}}
+#kp .kp-nat__also a{{color:var(--kp-green);text-decoration:underline;text-underline-offset:3px}}
 #kp .kp-nat__logo{{height:28px;margin-bottom:16px;display:flex;align-items:center}}
 #kp .kp-nat__logo img{{height:100%;width:auto;max-width:150px;object-fit:contain}}
 #kp .kp-nat__date{{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);margin-bottom:8px}}
@@ -232,7 +255,7 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 
   <section class="kp-sec" aria-labelledby="kp-web-h"><div class="kp-wrap">
     <h2 class="kp-h" id="kp-web-h">Online <em>coverage</em></h2>
-    <div class="kp-web">{''.join(web)}</div>
+    <ul class="kp-nat" role="list">{''.join(web)}</ul>
   </div></section>
 
 </div>
