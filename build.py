@@ -141,12 +141,17 @@ synd = cur['featured_syndicated']
 lead = next(c for c in national if c['alt'] == synd['lead'])
 folded = [(c['alt'], c['url']) for c in national if c['alt'] in synd['fold']] + [tuple(x) for x in synd['extra']]
 nat = []
+edits_existing = [c for c in national if c['alt'] in cur.get('edits_from_existing', [])]
 for c in national:
-    if c['alt'] in synd['fold']:
+    if c['alt'] in synd['fold'] or c in edits_existing:
         continue
     nat.append(card(c['url'], c['title'], c['date'], c['logo'], c['alt'], also=folded if c is lead else ()))
 for c in cur['featured_add']:
     nat.append(card(c['url'], c['title'], c['date'], logo=c.get('logo'), alt=c['pub'], pub=c['pub'], also=[tuple(x) for x in c.get('also', [])]))
+
+# gifting guides, style roundups, brand-partner pieces: shown apart from press
+edits = [card(c['url'], c['title'], c['date'], logo=c.get('logo'), alt=c['pub'], pub=c['pub'], also=[tuple(x) for x in c.get('also', [])]) for c in cur['edits']]
+edits += [card(c['url'], c['title'], c['date'], c['logo'], c['alt']) for c in edits_existing]
 
 CITY_NAME = {'nashik': 'Nashik', 'bhilai': 'Bhilai', 'jabalpur': 'Jabalpur', 'bilaspur': 'Bilaspur', 'mumbai': 'Mumbai',
              'indore': 'Indore', 'gurgaon': 'Gurgaon', 'pune': 'Pune'}
@@ -257,7 +262,12 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
     <ul class="kp-nat" role="list">{''.join(nat)}</ul>
   </div></section>
 
-  <section class="kp-sec" aria-labelledby="kp-web-h"><div class="kp-wrap">
+  <section class="kp-sec" aria-labelledby="kp-edit-h"><div class="kp-wrap">
+    <h2 class="kp-h" id="kp-edit-h">Style <em>edits</em></h2>
+    <ul class="kp-nat" role="list">{''.join(edits)}</ul>
+  </div></section>
+
+  <section class="kp-sec kp-sec--alt" aria-labelledby="kp-web-h"><div class="kp-wrap">
     <h2 class="kp-h" id="kp-web-h">Online <em>coverage</em></h2>
     <ul class="kp-nat" role="list">{''.join(web)}</ul>
   </div></section>

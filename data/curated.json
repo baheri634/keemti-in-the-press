@@ -16,13 +16,6 @@
    "logo": "logos/luxebook-logo.png"
   },
   {
-   "pub": "Manifest",
-   "date": "August 2026",
-   "title": "Mangalsutra styles for modern brides",
-   "url": "https://www.manifestmagazine.in/fashion-beauty/mangalsutra-styles-for-modern-brides",
-   "logo": "logos/manifest-logo.png"
-  },
-  {
    "pub": "Images BoF",
    "date": "August 2026",
    "title": "Keemti Jewels launches its 11th store in Gurgaon",
@@ -142,13 +135,54 @@
    "logo": "logos/navarashtra-logo.png"
   }
  ],
- "_dropped": {
-  "listicles_or_sponsored": [
-   "Vogue India (promotion URL + gifting guide)",
-   "Femina (statement jewellery listicle)",
-   "MissMalini (Rakhi gift listicle)",
-   "Elle (Amazon piece, Keemti one of four brands)"
-  ],
+ "edits_from_existing": [
+  "Hindustan Times"
+ ],
+ "edits": [
+  {
+   "pub": "Femina",
+   "date": "October 2026",
+   "title": "The statement jewellery pieces to bookmark this festive season",
+   "url": "https://www.femina.in/fashion/celeb-style/the-statement-jewellery-pieces-to-bookmark-for-that-elegance-this-festive-season-291660-12.html",
+   "logo": "logos/femina-logo.png"
+  },
+  {
+   "pub": "Vogue India",
+   "date": "September 2026",
+   "title": "8 wedding gifts that go beyond the usual hamper",
+   "url": "https://www.vogue.in/shopping/promotion/8-wedding-gifts-that-go-beyond-the-usual-hamper",
+   "logo": "logos/vogue-logo.png",
+   "also": [
+    [
+     "Vogue India · Wedding gifting guide",
+     "https://www.vogue.in/shopping/wedding-gifting-guide"
+    ]
+   ]
+  },
+  {
+   "pub": "MissMalini",
+   "date": "August 2026",
+   "title": "12 Rakhi gifts that say more than “I grabbed this last minute”",
+   "url": "https://www.missmalini.com/2026/08/26/12-rakhi-gifts-that-say-more-than-i-grabbed-this-last-minute",
+   "logo": "logos/missmalini-logo.png"
+  },
+  {
+   "pub": "Manifest",
+   "date": "August 2026",
+   "title": "Mangalsutra styles for modern brides",
+   "url": "https://www.manifestmagazine.in/fashion-beauty/mangalsutra-styles-for-modern-brides",
+   "logo": "logos/manifest-logo.png"
+  },
+  {
+   "pub": "Elle India",
+   "date": "August 2026",
+   "title": "How Amazon India is shaping the future of fine jewellery with lab-grown diamonds",
+   "url": "https://elle.in/jewellery/how-amazon-india-is-shaping-the-future-of-fine-jewellery-with-lab-grown-diamonds-12235519",
+   "logo": "logos/elle-logo.png"
+  }
+ ],
+ "_notes": {
+  "edits": "Gifting guides, style roundups and brand-partner pieces live in their own section, not in press.",
   "unverified": [
    "BusinessWorld (page blocks fetching)"
   ]
