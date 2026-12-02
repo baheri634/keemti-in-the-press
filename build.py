@@ -273,10 +273,9 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 }}
 </style>
 <div id="kp">
-  <section class="kp-sec kp-sec--first" aria-labelledby="kp-print-h"><div class="kp-wrap">
-    <h1 class="kp-h" id="kp-print-h">In the <em>spotlight</em></h1>
-    <div class="kp-chips" role="group" aria-label="Filter by city">{''.join(chips)}</div>
-    <ul class="kp-wall" role="list">{''.join(cards)}</ul>
+  <section class="kp-sec kp-sec--first" aria-labelledby="kp-edit-h"><div class="kp-wrap">
+    <h1 class="kp-h" id="kp-edit-h">Style <em>edits</em></h1>
+    <ul class="kp-nat" role="list">{''.join(edits)}</ul>
   </div></section>
 
   <section class="kp-sec kp-sec--alt" aria-labelledby="kp-nat-h"><div class="kp-wrap">
@@ -284,14 +283,15 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
     <ul class="kp-nat" role="list">{''.join(nat)}</ul>
   </div></section>
 
-  <section class="kp-sec" aria-labelledby="kp-edit-h"><div class="kp-wrap">
-    <h2 class="kp-h" id="kp-edit-h">Style <em>edits</em></h2>
-    <ul class="kp-nat" role="list">{''.join(edits)}</ul>
-  </div></section>
-
-  <section class="kp-sec kp-sec--alt" aria-labelledby="kp-web-h"><div class="kp-wrap">
+  <section class="kp-sec" aria-labelledby="kp-web-h"><div class="kp-wrap">
     <h2 class="kp-h" id="kp-web-h">Online <em>coverage</em></h2>
     <ul class="kp-nat" role="list">{''.join(web)}</ul>
+  </div></section>
+
+  <section class="kp-sec kp-sec--alt" aria-labelledby="kp-print-h"><div class="kp-wrap">
+    <h2 class="kp-h" id="kp-print-h">In the <em>spotlight</em></h2>
+    <div class="kp-chips" role="group" aria-label="Filter by city">{''.join(chips)}</div>
+    <ul class="kp-wall" role="list">{''.join(cards)}</ul>
   </div></section>
 
 </div>
