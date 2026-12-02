@@ -112,9 +112,9 @@ for i, (f, pub, city, date, lang, gist, wide) in enumerate(CLIPS):
     cards.append(f'''<li class="kp-clip{cls}" data-city="{city}">
   <button class="kp-clip__btn" data-i="{i}" aria-label="Open clipping: {e(pub)}, {e(city_label[city])}">
     <span class="kp-clip__paper"><img src="clippings/{f}" alt="{e(pub)} clipping: {e(gist)}" loading="lazy"></span>
-    <span class="kp-clip__meta"><span class="kp-clip__pub">{e(pub)}</span><span class="kp-clip__tag">{e(lang)}</span></span>
+    <span class="kp-clip__meta"><span class="kp-clip__pub">{e(city_label[city].split(' · ')[0])}</span><span class="kp-clip__tag">{e(lang)}</span></span>
     <span class="kp-clip__gist">{e(gist)}</span>
-    <span class="kp-clip__date">{e(city_label[city].split(' · ')[0])} · {e(date)}</span>
+    <span class="kp-clip__date">{e(pub)} · {e(date)}</span>
   </button>
 </li>''')
 
@@ -186,7 +186,7 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-clip__paper img{{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;filter:sepia(.12) contrast(1.02);transition:transform .5s}}
 #kp .kp-clip__btn:hover img{{transform:scale(1.03)}}
 #kp .kp-clip__meta{{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:14px}}
-#kp .kp-clip__pub{{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-green)}}
+#kp .kp-clip__pub{{font-family:var(--sweet-gothic-font)!important;font-weight:var(--font-weight-regular);font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--kp-green)}}
 #kp .kp-clip__tag{{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);border:1px solid var(--kp-line);padding:3px 7px;white-space:nowrap}}
 #kp .kp-clip__gist{{font-size:13px;line-height:1.5;color:#444;margin-top:8px;flex:1}}
 #kp .kp-clip__date{{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--kp-taupe);margin-top:10px}}
@@ -238,7 +238,7 @@ SECTION = f'''<section id="keemti-press-redesign" class="shopify-section">
 #kp .kp-chips{{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -20px 24px;padding:0 20px 6px;scrollbar-width:none}}
 #kp .kp-chips::-webkit-scrollbar{{display:none}}#kp .kp-chip{{flex:none}}
 #kp .kp-wall{{grid-template-columns:repeat(2,1fr);gap:12px}}
-#kp .kp-clip__btn{{padding:8px}}#kp .kp-clip__pub{{font-size:12px}}#kp .kp-clip__gist{{font-size:12px}}#kp .kp-clip__tag{{display:none}}
+#kp .kp-clip__btn{{padding:8px}}#kp .kp-clip__pub{{font-size:13px;letter-spacing:1.5px}}#kp .kp-clip__gist{{font-size:12px}}#kp .kp-clip__tag{{display:none}}
 #kp .kp-web__city ul{{grid-template-columns:1fr}}
 #kp .kp-nat{{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;gap:12px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}}#kp .kp-nat::-webkit-scrollbar{{display:none}}#kp .kp-nat__card{{flex:0 0 78%;scroll-snap-align:start}}
 #kp .kp-web__city summary{{grid-template-columns:1fr 20px}}#kp .kp-web__count{{grid-column:1;grid-row:auto}}
